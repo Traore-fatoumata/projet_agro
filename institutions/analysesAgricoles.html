@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyses Agricoles - Institution</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="border-2 border-slate-700 rounded-3xl mx-auto p-5 bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white px-12 py-6 shadow-lg sticky top-0 z-50 flex justify-between items-center h-10">
+        <img src="../images/LOGO eAgro.png" alt="logo" class="w-20">
+        <div class="flex gap-4">
+            <a href="tableauBord.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Tableau de Bord</a>
+            <a href="mesDonnees.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Mes Données</a>
+            <a href="rapportsRegion.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Rapports</a>
+            <a href="gestionProducteurs.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Producteurs</a>
+            <a href="communication.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Communication</a>
+            <a href="../src/connexion.html" class="bg-red-600 text-white px-6 py-3 rounded-xl text-base font-semibold hover:bg-red-700 transition-colors duration-300">Se déconnecter</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-8 py-12">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-4xl font-bold text-gray-800">Analyses Agricoles</h1>
+                <p class="text-gray-600 mt-2">Ministère de l'Agriculture - Région de Kindia</p>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="runAnalysis()" class="bg-green-600 text-white px-6 py-3 rounded-xl text-lg font-semibold hover:bg-green-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    🔍 Lancer Analyse
+                </button>
+                <button onclick="exportAnalysis()" class="bg-blue-600 text-white px-6 py-3 rounded-xl text-lg font-semibold hover:bg-blue-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    📤 Exporter
+                </button>
+            </div>
+        </div>
+
+        <!-- Analysis Filters -->
+        <div class="bg-white rounded-2xl p-6 shadow-lg mb-8">
+            <h2 class="text-xl font-bold mb-4 text-gray-800">Paramètres d'Analyse</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Type d'analyse</label>
+                    <select class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="rendement">Rendement</option>
+                        <option value="prix">Analyse des prix</option>
+                        <option value="saisonnalite">Saisonnalité</option>
+                        <option value="prediction">Prédiction</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Culture</label>
+                    <select class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="">Toutes les cultures</option>
+                        <option value="tomates">Tomates</option>
+                        <option value="ananas">Ananas</option>
+                        <option value="bananes">Bananes</option>
+                        <option value="pommes_terre">Pommes de terre</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Période</label>
+                    <select class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="30">30 derniers jours</option>
+                        <option value="90">3 derniers mois</option>
+                        <option value="365">12 derniers mois</option>
+                        <option value="all">Toutes les données</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors duration-300">
+                        Analyser
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Insights -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-gray-600">Rendement Moyen</p>
+                        <p class="text-3xl font-bold text-green-600">3.2T/ha</p>
+                        <p class="text-sm text-gray-500">+8% vs année dernière</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <span class="text-green-600 text-xl">📈</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-gray-600">Prix Moyen</p>
+                        <p class="text-3xl font-bold text-blue-600">2,500</p>
+                        <p class="text-sm text-gray-500">GNF/kg</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <span class="text-blue-600 text-xl">💰</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-gray-600">Efficacité</p>
+                        <p class="text-3xl font-bold text-orange-600">78%</p>
+                        <p class="text-sm text-gray-500">Taux de réussite</p>
+                    </div>
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                        <span class="text-orange-600 text-xl">🎯</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-gray-600">Tendance</p>
+                        <p class="text-3xl font-bold text-purple-600">+15%</p>
+                        <p class="text-sm text-gray-500">Croissance</p>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                        <span class="text-purple-600 text-xl">📊</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis Results -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Yield Analysis -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Analyse des Rendements</h3>
+                <div class="space-y-4">
+                    <div class="p-4 bg-green-50 border border-green-200 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold text-green-800">Tomates</p>
+                                <p class="text-sm text-green-600">Meilleur rendement</p>
+                            </div>
+                            <span class="text-2xl font-bold text-green-600">4.2T/ha</span>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-blue-50 border border-blue-200 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold text-blue-800">Ananas</p>
+                                <p class="text-sm text-blue-600">Rendement stable</p>
+                            </div>
+                            <span class="text-2xl font-bold text-blue-600">3.8T/ha</span>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-yellow-50 border border-yellow-200 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold text-yellow-800">Bananes</p>
+                                <p class="text-sm text-yellow-600">Potentiel d'amélioration</p>
+                            </div>
+                            <span class="text-2xl font-bold text-yellow-600">2.1T/ha</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Price Trends -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Tendances des Prix</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🍅</span>
+                            <div>
+                                <p class="font-semibold text-gray-800">Tomates</p>
+                                <p class="text-sm text-gray-500">Prix actuel</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-green-600">3,200 GNF</p>
+                            <p class="text-sm text-green-500">+12% ↗️</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🍍</span>
+                            <div>
+                                <p class="font-semibold text-gray-800">Ananas</p>
+                                <p class="text-sm text-gray-500">Prix actuel</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-blue-600">2,800 GNF</p>
+                            <p class="text-sm text-blue-500">+5% ↗️</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🍌</span>
+                            <div>
+                                <p class="font-semibold text-gray-800">Bananes</p>
+                                <p class="text-sm text-gray-500">Prix actuel</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-orange-600">1,500 GNF</p>
+                            <p class="text-sm text-orange-500">-3% ↘️</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seasonal Analysis -->
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Seasonal Patterns -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Modèles Saisonniers</h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Pic de production</span>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Nov - Jan</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Période de plantation</span>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">Juin - Août</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Saison sèche</span>
+                        <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">Mars - Mai</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Récolte principale</span>
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">Oct - Déc</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Impact -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Impact Météo</h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Pluviométrie</span>
+                        <span class="text-green-600 font-semibold">Optimal</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Température</span>
+                        <span class="text-blue-600 font-semibold">Favorable</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Humidité</span>
+                        <span class="text-orange-600 font-semibold">Élevée</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Risque sécheresse</span>
+                        <span class="text-red-600 font-semibold">Faible</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predictions -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Prédictions</h3>
+                <div class="space-y-3">
+                    <div class="p-3 bg-green-50 border border-green-200 rounded-xl">
+                        <p class="text-sm text-green-800">📈 Production +18% le mois prochain</p>
+                    </div>
+                    <div class="p-3 bg-blue-50 border border-blue-200 rounded-xl">
+                        <p class="text-sm text-blue-800">💰 Prix stable pour les tomates</p>
+                    </div>
+                    <div class="p-3 bg-yellow-50 border border-yellow-200 rounded-xl">
+                        <p class="text-sm text-yellow-800">⚠️ Risque de surproduction bananes</p>
+                    </div>
+                    <div class="p-3 bg-purple-50 border border-purple-200 rounded-xl">
+                        <p class="text-sm text-purple-800">🎯 Opportunité export ananas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="mt-8 bg-white rounded-2xl p-6 shadow-lg">
+            <h3 class="text-xl font-bold mb-6 text-gray-800">Recommandations Stratégiques</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                    <div class="p-4 bg-green-50 border border-green-200 rounded-xl">
+                        <h4 class="font-semibold text-green-800 mb-2">✅ Actions Immédiates</h4>
+                        <ul class="text-sm text-green-700 space-y-1">
+                            <li>• Augmenter la production de tomates de 20%</li>
+                            <li>• Diversifier les variétés d'ananas</li>
+                            <li>• Optimiser l'irrigation pour les bananes</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-blue-50 border border-blue-200 rounded-xl">
+                        <h4 class="font-semibold text-blue-800 mb-2">💡 Opportunités</h4>
+                        <ul class="text-sm text-blue-700 space-y-1">
+                            <li>• Développer l'export vers Conakry</li>
+                            <li>• Créer des coopératives de producteurs</li>
+                            <li>• Investir dans la transformation</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 bg-yellow-50 border border-yellow-200 rounded-xl">
+                        <h4 class="font-semibold text-yellow-800 mb-2">⚠️ Risques à Surveiller</h4>
+                        <ul class="text-sm text-yellow-700 space-y-1">
+                            <li>• Fluctuations des prix des bananes</li>
+                            <li>• Changements climatiques</li>
+                            <li>• Concurrence des autres régions</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-purple-50 border border-purple-200 rounded-xl">
+                        <h4 class="font-semibold text-purple-800 mb-2">🎯 Objectifs Long Terme</h4>
+                        <ul class="text-sm text-purple-700 space-y-1">
+                            <li>• Augmenter le rendement de 30%</li>
+                            <li>• Réduire les pertes post-récolte</li>
+                            <li>• Développer l'agriculture bio</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function runAnalysis() {
+            alert('Lancement de l\'analyse agricole...');
+        }
+
+        function exportAnalysis() {
+            alert('Export de l\'analyse...');
+        }
+    </script>
+</body>
+</html>

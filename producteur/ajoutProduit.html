@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajouter Produit - Producteur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-5">
+    <!-- Header -->
+    <header class="bg-white px-12 py-6 shadow-lg sticky top-0 z-50 flex justify-between items-center">
+        <img src="../images/LOGO eAgro.png" alt="logo" class="w-20">
+        <div class="flex gap-4">
+            <a href="tableauBordProducteur.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Tableau de Bord</a>
+            <a href="mesProduit.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Mes Produits</a>
+            <a href="../src/connexion.html" class="bg-red-600 text-white px-6 py-3 rounded-xl text-base font-semibold hover:bg-red-700 transition-colors duration-300">Se déconnecter</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-8 py-12">
+        <h1 class="text-4xl font-bold text-center mb-8 text-gray-800">Ajouter un Produit</h1>
+        
+        <div class="bg-white rounded-2xl p-8 shadow-lg">
+            <form class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Nom du produit</label>
+                        <input type="text" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Ex: Tomates">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Prix (GNF)</label>
+                        <input type="number" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Ex: 1500">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Quantité disponible</label>
+                        <input type="number" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Ex: 50">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Unité</label>
+                        <select class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            <option value="kg">Kilogramme (kg)</option>
+                            <option value="g">Gramme (g)</option>
+                            <option value="l">Litre (l)</option>
+                            <option value="pièce">Pièce</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Description</label>
+                    <textarea rows="4" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Décrivez votre produit..."></textarea>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-green-600 text-white py-3 rounded-xl text-lg font-semibold hover:bg-green-700 transition-colors duration-300">
+                        Ajouter le Produit
+                    </button>
+                    <a href="mesProduit.html" class="flex-1 bg-gray-600 text-white py-3 rounded-xl text-lg font-semibold hover:bg-gray-700 transition-colors duration-300 text-center">
+                        Annuler
+                    </a>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

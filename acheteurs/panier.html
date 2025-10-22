@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Panier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="border-2 border-slate-700 rounded-3xl mx-auto p-5">
+    <!-- Header -->
+    <header class="bg-white px-12 py-6 shadow-lg sticky top-0 z-50 flex justify-between items-center h-10">
+        <div class="text-3xl font-bold text-green-600 flex items-center">
+            e.Agr<span class="text-orange-400">o</span>
+        </div>
+        <div class="text-3xl cursor-pointer transition-transform duration-300 hover:scale-110">🛒</div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-8 py-12">
+        <h1 class="text-4xl font-bold mb-8 text-gray-800">Mon Panier</h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Cart Items -->
+            <div class="lg:col-span-2">
+                <div class="space-y-6" id="cartItems">
+                    <!-- Les articles seront ajoutés ici dynamiquement -->
+                </div>
+            </div>
+
+            <!-- Summary Box -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-2xl p-6 shadow-lg sticky top-24">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Résumé</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                            <span class="text-gray-600">Prix achat:</span>
+                            <span class="font-semibold text-gray-800" id="subtotal">0 GNF/kg</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                            <span class="text-gray-600">Livraison:</span>
+                            <span class="font-semibold text-gray-800" id="delivery">0 GNF</span>
+                        </div>
+
+                        <div class="flex justify-between items-center py-4 border-t-2 border-green-500 mt-4">
+                            <span class="text-xl font-bold text-gray-800">TOTAL À PAYER:</span>
+                            <span class="text-2xl font-bold text-green-600" id="totalAmount">0 GNF</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 mt-6">
+                        <button onclick="placeOrder()" 
+                                class="w-full bg-green-600 text-white py-4 rounded-xl text-lg font-bold cursor-pointer transition-all duration-300 hover:bg-green-700 hover:-translate-y-1 hover:shadow-lg">
+                            Commande faite
+                        </button>
+                        <button onclick="continueShopping()" 
+                                class="w-full bg-gray-100 text-gray-800 border-2 border-gray-300 py-4 rounded-xl text-lg font-semibold cursor-pointer transition-all duration-300 hover:bg-gray-200 hover:border-gray-400">
+                            Continuer vos achats
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données du panier (lecture depuis localStorage)
+        let cartData = JSON.parse(localStorage.getItem('cart') || '[]');
+
+        // Afficher les articles du panier
+        function displayCartItems() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            
+            if (cartData.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center py-16">
+                        <div class="text-8xl mb-6 opacity-50">🛒</div>
+                        <h3 class="text-2xl font-bold text-gray-500 mb-4">Votre panier est vide</h3>
+                        <p class="text-gray-400 mb-8">Ajoutez des produits pour commencer vos achats</p>
+                        <button onclick="continueShopping()" 
+                                class="bg-green-600 text-white px-8 py-4 rounded-xl text-lg font-bold cursor-pointer transition-all duration-300 hover:bg-green-700 hover:-translate-y-1">
+                            Commencer mes achats
+                        </button>
+                    </div>
+                `;
+                updateSummary();
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cartData.map((item, index) => `
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex gap-6">
+                        <div class="w-32 h-32 flex items-center justify-center text-6xl bg-gradient-to-br from-gray-100 to-gray-200 rounded-xl">
+                            ${item.image}
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">${item.name}</h3>
+                            <p class="text-gray-600 mb-2">${item.location}</p>
+                            <p class="text-green-600 font-bold text-lg mb-4">${item.price.toLocaleString()} GNF/kg</p>
+                            
+                            <div class="flex items-center gap-4">
+                                <div class="flex items-center gap-3">
+                                    <button onclick="changeQuantity(${index}, -1)" 
+                                            class="bg-gray-200 text-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-300 transition-colors duration-200">
+                                        -
+                                    </button>
+                                    <span class="font-bold text-gray-800 text-lg min-w-12 text-center">${item.quantity}</span>
+                                    <button onclick="changeQuantity(${index}, 1)" 
+                                            class="bg-gray-200 text-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-300 transition-colors duration-200">
+                                        +
+                                    </button>
+                                </div>
+                                <button onclick="removeItem(${index})" 
+                                        class="text-red-500 hover:text-red-700 transition-colors duration-200 ml-4">
+                                    🗑️ Supprimer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            updateSummary();
+        }
+
+        // Changer la quantité
+        function changeQuantity(index, change) {
+            cartData[index].quantity += change;
+            
+            if (cartData[index].quantity <= 0) {
+                cartData.splice(index, 1);
+            }
+            
+            // Sauvegarder dans localStorage
+            localStorage.setItem('cart', JSON.stringify(cartData));
+            displayCartItems();
+        }
+
+        // Supprimer un article
+        function removeItem(index) {
+            if (confirm('Voulez-vous vraiment supprimer cet article?')) {
+                cartData.splice(index, 1);
+                // Sauvegarder dans localStorage
+                localStorage.setItem('cart', JSON.stringify(cartData));
+                displayCartItems();
+                showNotification('Article supprimé du panier!');
+            }
+        }
+
+        // Mettre à jour le résumé
+        function updateSummary() {
+            const subtotal = cartData.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const delivery = subtotal > 0 ? 5000 : 0; // Frais de livraison fixe
+            const total = subtotal + delivery;
+
+            document.getElementById('subtotal').textContent = subtotal.toLocaleString() + ' GNF';
+            document.getElementById('delivery').textContent = delivery.toLocaleString() + ' GNF';
+            document.getElementById('totalAmount').textContent = total.toLocaleString() + ' GNF';
+        }
+
+        // Passer commande
+        function placeOrder() {
+            if (cartData.length === 0) {
+                alert('Votre panier est vide!');
+                return;
+            }
+            
+            const total = cartData.reduce((sum, item) => sum + (item.price * item.quantity), 0) + 5000;
+            
+            // Afficher l'alerte et rediriger après confirmation
+            alert(`Commande passée avec succès!\n\nMontant total: ${total.toLocaleString()} GNF\n\nVous recevrez une confirmation par SMS.`);
+            
+            // Vider le panier et localStorage
+            cartData = [];
+            localStorage.removeItem('cart');
+            
+            // Rediriger vers la page de remerciement
+            window.location.href = '../src/remerciement.html';
+        }
+
+        // Continuer les achats
+        function continueShopping() {
+            window.location.href = 'Achat.produit.html';
+        }
+
+        // Afficher une notification
+        function showNotification(message, type = 'success') {
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                info: 'bg-blue-500'
+            };
+
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.className = `fixed top-24 right-5 ${colors[type] || colors.success} text-white px-8 py-4 rounded-xl shadow-lg z-50 animate-slide-in`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('animate-slide-in');
+                notification.classList.add('animate-slide-out');
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        // Initialisation
+        displayCartItems();
+
+        // Ajouter des produits pour tester
+        function addTestProduct() {
+            cartData.push({
+                id: Date.now(),
+                name: 'Tomate bien frais',
+                location: 'Produit à Mamou',
+                price: 1500,
+                quantity: 1,
+                lieu: 'Mamou Centre',
+                image: '🍅'
+            });
+            displayCartItems();
+            showNotification('Produit ajouté au panier!');
+        }
+
+        // Vider le panier
+        function clearCart() {
+            if (confirm('Voulez-vous vraiment vider votre panier?')) {
+                cartData = [];
+                localStorage.removeItem('cart');
+                displayCartItems();
+                showNotification('Panier vidé!', 'info');
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.3s ease;
+        }
+
+        .animate-slide-out {
+            animation: slideOut 0.3s ease;
+        }
+    </style>
+</body>
+</html>

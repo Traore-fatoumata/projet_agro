@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pages Accueil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="border-2 border-slate-700 rounded-3xl mx-auto p-5">
+    <!-- PAGE ACCUEIL -->
+    <header class="bg-white px-12 py-6 shadow-lg sticky top-0 z-50 flex justify-between items-center h-10">
+            <img src="../images/LOGO eAgro.png" alt="logo" class="w-20"> 
+            <a href="connexion.html" class="bg-green-600 text-white px-10 py-3 border-none rounded-3xl text-base font-semibold cursor-pointer transition-all duration-300 hover:bg-green-700 hover:-translate-y-1">se connecter</a>
+    </header>
+<main>
+    
+        <section class="relative h-screen w-full flex items-end bg-cover bg-center bg-no-repeat" style="background-image: url(../images/fond.png);">
+            <div class="relative z-10 text-white p-8 ">
+                <h1 class="text-5xl font-bold mb-4">DE LA TERRE A VOTRE TABLE</h1>
+                <p class="text-3xl font-bold mb-8">Achetez  frais, Vendez mieux. <br>Cultiver des liens , Recolter du succes</p>
+                <div class="flex gap-6 justify-end flex">
+                    <button class="px-12 py-5 border-none rounded-3xl text-lg font-semibold transition-all duration-300 inline-block bg-green-600 text-white hover:-translate-y-1" onclick="showAllProducts()">Découvrir nos produits</button>
+                    <button class="px-12 py-5 border-none rounded-3xl text-lg font-semibold transition-all duration-300 inline-block bg-transparent text-white border-4 border-white hover:bg-white hover:bg-opacity-20" onclick="openAIChat()">Savoir plus</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="categories" class="py-20 px-12 bg-white">
+            <h2 class="text-center text-4xl mb-16 text-slate-700 font-bold">NOS CATÉGORIES</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-6xl mx-auto">
+                <div class="bg-white border-2 border-gray-200 rounded-2xl p-12 text-center transition-all duration-300 hover:shadow-lg">
+                    <div class="text-3xl font-bold text-slate-700 mb-8">FRUITS</div>
+                    <button class="bg-green-500 text-white px-10 py-4 border-none rounded-3xl text-lg font-semibold transition-all duration-300 cursor-pointer hover:bg-green-600 hover:scale-105">Voir les produits</button>
+                </div>
+                <div class="bg-white border-2 border-gray-200 rounded-2xl p-12 text-center transition-all duration-300 hover:shadow-lg">
+                    <div class="text-3xl font-bold text-slate-700 mb-8">LÉGUMES</div>
+                    <button class="bg-green-500 text-white px-10 py-4 border-none rounded-3xl text-lg font-semibold transition-all duration-300 cursor-pointer hover:bg-green-600 hover:scale-105">Voir les produits</button>
+                </div>
+                <div class="bg-white border-2 border-gray-200 rounded-2xl p-12 text-center transition-all duration-300 hover:shadow-lg">
+                    <div class="text-3xl font-bold text-slate-700 mb-8">ARTISANTS</div>
+                    <button class="bg-green-500 text-white px-10 py-4 border-none rounded-3xl text-lg font-semibold transition-all duration-300 cursor-pointer hover:bg-green-600 hover:scale-105">Voir les produits</button>
+                </div>
+            </div>
+        </section>
+
+       <!-- PAGE ESPACES -->
+        <section class="py-20 px-12 bg-gray-50 min-h-screen">
+            <h2 class="text-center text-4xl mb-16 text-slate-700 font-bold">Choisissez votre espace</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <div class="bg-white border-2 border-gray-200 rounded-2xl p-12 transition-all duration-300 hover:shadow-lg">
+                    <div class="rounded-2xl text-center">
+                        <div class="text-6xl mb-6">👩‍🌾</div>
+                        <div class="text-3xl font-bold text-slate-700">Productrice</div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-8 text-lg">Vendez vos produits agricoles directement aux consommateurs. Gérez votre stock et suivez vos ventes.</p>
+                    <a href="connexion.html" class="bg-green-500 text-white px-12 py-4 mx-auto border-none rounded-3xl text-lg font-semibold transition-all duration-300 block w-1/2 text-center no-underline hover:bg-green-600">Productrice</a>
+                </div>
+
+                <div class="bg-white border-2 border-gray-200 rounded-2xl p-12 transition-all duration-300 hover:shadow-lg">
+                    <div class="rounded-2xl text-center">
+                        <div class="text-6xl mb-6">🛒</div>
+                        <div class="text-3xl font-bold text-slate-700">Acheteur</div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-8 text-lg">Achetez des produits frais directement auprès des productrices locales. Livraison ou retrait.</p>
+                    <a href="connexion.html" class="bg-green-500 text-white px-12 py-4 mx-auto border-none rounded-3xl text-lg font-semibold transition-all duration-300 block w-1/2 text-center no-underline hover:bg-green-600">Acheteur</a>
+                </div>
+
+                <div class="bg-white border-2 border-gray-200 rounded-2xl p-12 transition-all duration-300 hover:shadow-lg">
+                    <div class="rounded-2xl text-center">
+                        <div class="text-6xl mb-6">🚚</div>
+                        <div class="text-3xl font-bold text-slate-700">Transporteur</div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-8 text-lg">Rejoignez notre réseau de livraison et gagnez des revenus en livrant des produits agricoles.</p>
+                    <a href="connexion.html" class="bg-green-500 text-white px-12 py-4 mx-auto border-none rounded-3xl text-lg font-semibold transition-all duration-300 block w-1/2 text-center no-underline hover:bg-green-600">Transprteur</a>
+                </div>
+
+                <div class="bg-white border-2 border-gray-200 rounded-2xl p-12 transition-all duration-300 hover:shadow-lg">
+                    <div class="rounded-2xl text-center">
+                        <div class="text-6xl mb-6">🏢</div>
+                        <div class="text-3xl font-bold text-slate-700">Institution</div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-8 text-lg">Accédez aux données analytiques et suivez l'impact social et économique de la plateforme.</p>
+                    <a href="connexion.html" class="bg-green-500 text-white px-12 py-4 mx-auto border-none rounded-3xl text-lg font-semibold transition-all duration-300 block w-1/2 text-center no-underline hover:bg-green-600">Institution</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-12 bg-white">
+            <h2 class="text-center text-4xl mb-16 text-slate-700 font-bold">Nos fonctionnalités</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <div class="bg-gray-50 p-10 rounded-2xl text-center">
+                    <div class="text-5xl mb-6">💳</div>
+                    <div class="text-2xl font-bold text-slate-700 mb-4">Paiement sécurisé</div>
+                    <p class="text-gray-600 leading-relaxed">Mobile Money et paiement cash acceptés</p>
+                </div>
+                <div class="bg-gray-50 p-10 rounded-2xl text-center">
+                    <div class="text-5xl mb-6">📱</div>
+                    <div class="text-2xl font-bold text-slate-700 mb-4">Application mobile</div>
+                    <p class="text-gray-600 leading-relaxed">Accès depuis n'importe où, n'importe quand</p>
+                </div>
+                <div class="bg-gray-50 p-10 rounded-2xl text-center">
+                    <div class="text-5xl mb-6">📊</div>
+                    <div class="text-2xl font-bold text-slate-700 mb-4">Suivi en temps réel</div>
+                    <p class="text-gray-600 leading-relaxed">Suivez vos commandes et livraisons</p>
+                </div>
+                <div class="bg-gray-50 p-10 rounded-2xl text-center">
+                    <div class="text-5xl mb-6">⭐</div>
+                    <div class="text-2xl font-bold text-slate-700 mb-4">Système d'avis</div>
+                    <p class="text-gray-600 leading-relaxed">Notez et commentez les produits</p>
+                </div>
+            </div>
+        </section>
+</main>
+
+<footer class="bg-white text-black text-center p-8 grid rounded-3xl gap-1 items-center justify-center grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+    <div class="col">
+      <div class="logo">
+                <img src="../images/LOGO eAgro.png" alt="logo" class="w-20">
+        <div class="leaf"></div>
+      </div>
+      <p>Votre marketplace pour produits agricoles locaux.<br>
+      Qualité, fraîcheur et circuits courts.</p>
+    </div>
+
+    <div class="col">
+      <h3 class="text-lg font-bold mb-2">NOS CONTACTS</h3>
+      <p>6544332234<br>
+      E-mail : trass1234@gmail.com<br>
+      WhatsApp : 654321234</p>
+    </div>
+
+    <div class="col">
+      <h3 class="text-lg font-bold mb-2">NOS PARTENAIRES</h3>
+      <p>Ministère des agricultures<br>
+      Les Logistiques de transport<br>
+      Les ONG</p>
+    </div>
+
+    <div class="col">
+      <h3 class="text-lg font-bold mb-2">SITE WEB</h3>
+       <p>📱 LinkedIn<br>🐦 Twitter<br>📘 Facebook</p>
+      <div class="social">
+        <i></i>
+        <i></i>
+        <br><br>
+        <i></i>
+      </div>
+    </div> 
+</footer>
+
+<!-- Modal pour afficher tous les produits -->
+<div id="productsModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+        <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+            <h2 class="text-3xl font-bold text-gray-800">Tous nos produits</h2>
+            <button onclick="closeProductsModal()" class="text-gray-500 hover:text-gray-700 text-3xl font-bold">&times;</button>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="productsGrid">
+                <!-- Les produits seront ajoutés ici dynamiquement -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal pour le chat IA -->
+<div id="aiChatModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] flex flex-col">
+        <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+            <h2 class="text-2xl font-bold text-gray-800">Assistant IA e.Agro</h2>
+            <button onclick="closeAIChat()" class="text-gray-500 hover:text-gray-700 text-3xl font-bold">&times;</button>
+        </div>
+        <div class="flex-1 p-6 overflow-y-auto" id="chatMessages">
+            <div class="mb-4 p-4 bg-green-50 border border-green-200 rounded-xl">
+                <p class="text-green-800">👋 Bonjour ! Je suis l'assistant IA d'e.Agro. Posez-moi vos questions sur notre plateforme agricole !</p>
+            </div>
+        </div>
+        <div class="p-6 border-t border-gray-200">
+            <div class="flex gap-4">
+                <input type="text" id="chatInput" placeholder="Posez votre question..." 
+                       class="flex-1 p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                <button onclick="sendMessage()" class="bg-green-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-700 transition-colors duration-300">
+                    Envoyer
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Base de données complète de la plateforme e.Agro
+    const platformData = {
+        // Base de données des produits de tous les producteurs
+        products: [
+            {
+                id: 1,
+                name: "Tomates fraîches",
+                producer: "Alpha Diallo",
+                location: "Kindia Centre",
+                price: 1500,
+                unit: "kg",
+                category: "Légumes",
+                image: "🍅",
+                description: "Tomates biologiques cultivées localement",
+                rating: 4.8,
+                reviews: 23,
+                stock: 50
+            },
+            {
+                id: 2,
+                name: "Ananas sucrés",
+                producer: "Mariama Traoré",
+                location: "Coyah",
+                price: 2000,
+                unit: "kg",
+                category: "Fruits",
+                image: "🍍",
+                description: "Ananas juteux et sucrés",
+                rating: 4.9,
+                reviews: 18,
+                stock: 35
+            },
+            {
+                id: 3,
+                name: "Bananes plantain",
+                producer: "Ousmane Camara",
+                location: "Forecariah",
+                price: 1200,
+                unit: "kg",
+                category: "Fruits",
+                image: "🍌",
+                description: "Bananes plantain mûres",
+                rating: 4.7,
+                reviews: 31,
+                stock: 80
+            },
+            {
+                id: 4,
+                name: "Pommes de terre",
+                producer: "Fatoumata Bah",
+                location: "Kindia Rural",
+                price: 1800,
+                unit: "kg",
+                category: "Légumes",
+                image: "🥔",
+                description: "Pommes de terre fraîches du terroir",
+                rating: 4.6,
+                reviews: 15,
+                stock: 60
+            },
+            {
+                id: 5,
+                name: "Oignons",
+                producer: "Ibrahima Diallo",
+                location: "Kindia Centre",
+                price: 2200,
+                unit: "kg",
+                category: "Légumes",
+                image: "🧅",
+                description: "Oignons locaux de qualité",
+                rating: 4.5,
+                reviews: 12,
+                stock: 40
+            },
+            {
+                id: 6,
+                name: "Mangues",
+                producer: "Aminata Soumah",
+                location: "Coyah",
+                price: 2500,
+                unit: "kg",
+                category: "Fruits",
+                image: "🥭",
+                description: "Mangues sucrées et parfumées",
+                rating: 4.9,
+                reviews: 27,
+                stock: 45
+            },
+            {
+                id: 7,
+                name: "Carottes",
+                producer: "Mohamed Barry",
+                location: "Forecariah",
+                price: 1600,
+                unit: "kg",
+                category: "Légumes",
+                image: "🥕",
+                description: "Carottes croquantes et vitaminées",
+                rating: 4.4,
+                reviews: 19,
+                stock: 55
+            },
+            {
+                id: 8,
+                name: "Citrons",
+                producer: "Kadiatou Diallo",
+                location: "Kindia Rural",
+                price: 1000,
+                unit: "kg",
+                category: "Fruits",
+                image: "🍋",
+                description: "Citrons verts et juteux",
+                rating: 4.3,
+                reviews: 14,
+                stock: 70
+            }
+        ],
+
+        // Base de données des producteurs
+        producers: [
+            {
+                id: 1,
+                name: "Alpha Diallo",
+                location: "Kindia Centre",
+                experience: "8 ans",
+                specialties: ["Tomates", "Légumes verts"],
+                rating: 4.8,
+                totalSales: 156,
+                joinDate: "2022-03-15",
+                bio: "Producteur passionné spécialisé dans les légumes biologiques"
+            },
+            {
+                id: 2,
+                name: "Mariama Traoré",
+                location: "Coyah",
+                experience: "12 ans",
+                specialties: ["Ananas", "Mangues"],
+                rating: 4.9,
+                totalSales: 234,
+                joinDate: "2021-11-20",
+                bio: "Experte en fruits tropicaux avec des méthodes traditionnelles"
+            },
+            {
+                id: 3,
+                name: "Ousmane Camara",
+                location: "Forecariah",
+                experience: "6 ans",
+                specialties: ["Bananes", "Plantains"],
+                rating: 4.7,
+                totalSales: 189,
+                joinDate: "2023-01-10",
+                bio: "Jeune producteur dynamique spécialisé dans les bananes"
+            },
+            {
+                id: 4,
+                name: "Fatoumata Bah",
+                location: "Kindia Rural",
+                experience: "15 ans",
+                specialties: ["Pommes de terre", "Légumes racines"],
+                rating: 4.6,
+                totalSales: 298,
+                joinDate: "2020-08-05",
+                bio: "Productrice expérimentée avec des techniques agricoles modernes"
+            },
+            {
+                id: 5,
+                name: "Ibrahima Diallo",
+                location: "Kindia Centre",
+                experience: "10 ans",
+                specialties: ["Oignons", "Ail"],
+                rating: 4.5,
+                totalSales: 167,
+                joinDate: "2022-06-12",
+                bio: "Spécialiste des condiments et aromates"
+            },
+            {
+                id: 6,
+                name: "Aminata Soumah",
+                location: "Coyah",
+                experience: "9 ans",
+                specialties: ["Mangues", "Papayes"],
+                rating: 4.9,
+                totalSales: 201,
+                joinDate: "2021-09-18",
+                bio: "Productrice de fruits exotiques de qualité premium"
+            },
+            {
+                id: 7,
+                name: "Mohamed Barry",
+                location: "Forecariah",
+                experience: "7 ans",
+                specialties: ["Carottes", "Betteraves"],
+                rating: 4.4,
+                totalSales: 143,
+                joinDate: "2023-02-28",
+                bio: "Producteur spécialisé dans les légumes colorés"
+            },
+            {
+                id: 8,
+                name: "Kadiatou Diallo",
+                location: "Kindia Rural",
+                experience: "11 ans",
+                specialties: ["Citrons", "Oranges"],
+                rating: 4.3,
+                totalSales: 178,
+                joinDate: "2022-01-15",
+                bio: "Productrice d'agrumes avec des méthodes écologiques"
+            }
+        ],
+
+        // Base de données des transporteurs/logistiques
+        transporters: [
+            {
+                id: 1,
+                name: "Mamadou Bah",
+                vehicle: "Camionnette",
+                capacity: "500kg",
+                zones: ["Kindia Centre", "Conakry"],
+                rating: 4.9,
+                deliveries: 245,
+                experience: "5 ans",
+                specialties: ["Livraisons express", "Produits fragiles"]
+            },
+            {
+                id: 2,
+                name: "Fatou Camara",
+                vehicle: "Moto",
+                capacity: "50kg",
+                zones: ["Kindia Centre", "Kindia Rural"],
+                rating: 4.7,
+                deliveries: 189,
+                experience: "3 ans",
+                specialties: ["Livraisons rapides", "Petites commandes"]
+            },
+            {
+                id: 3,
+                name: "Ibrahima Traoré",
+                vehicle: "Camion",
+                capacity: "2000kg",
+                zones: ["Coyah", "Forecariah", "Kindia"],
+                rating: 4.8,
+                deliveries: 312,
+                experience: "7 ans",
+                specialties: ["Gros volumes", "Livraisons inter-régions"]
+            },
+            {
+                id: 4,
+                name: "Aminata Diallo",
+                vehicle: "Vélo",
+                capacity: "20kg",
+                zones: ["Kindia Centre"],
+                rating: 4.6,
+                deliveries: 156,
+                experience: "2 ans",
+                specialties: ["Livraisons écologiques", "Centre-ville"]
+            }
+        ],
+
+        // Base de données des avis clients
+        reviews: [
+            {
+                id: 1,
+                customer: "Alpha Diallo",
+                product: "Tomates fraîches",
+                producer: "Alpha Diallo",
+                rating: 5,
+                comment: "Excellent produit ! Les tomates étaient fraîches et de très bonne qualité. Livraison rapide et emballage soigné. Je recommande vivement ce producteur.",
+                date: "2024-01-15"
+            },
+            {
+                id: 2,
+                customer: "Mariama Traoré",
+                product: "Ananas sucrés",
+                producer: "Mariama Traoré",
+                rating: 5,
+                comment: "Très satisfaite de mes achats. Les ananas étaient parfaits et le prix très raisonnable. Service client excellent.",
+                date: "2024-01-12"
+            },
+            {
+                id: 3,
+                customer: "Ousmane Camara",
+                product: "Bananes plantain",
+                producer: "Ousmane Camara",
+                rating: 4,
+                comment: "Bon produit dans l'ensemble. Les bananes étaient de bonne qualité, juste un petit retard dans la livraison mais rien de grave.",
+                date: "2024-01-10"
+            },
+            {
+                id: 4,
+                customer: "Fatoumata Bah",
+                product: "Pommes de terre",
+                producer: "Fatoumata Bah",
+                rating: 5,
+                comment: "Pommes de terre excellentes ! Très fraîches et goûteuses. Le producteur est très professionnel.",
+                date: "2024-01-08"
+            },
+            {
+                id: 5,
+                customer: "Ibrahima Diallo",
+                product: "Oignons",
+                producer: "Ibrahima Diallo",
+                rating: 4,
+                comment: "Oignons de bonne qualité, prix correct. Livraison dans les temps.",
+                date: "2024-01-05"
+            },
+            {
+                id: 6,
+                customer: "Aminata Soumah",
+                product: "Mangues",
+                producer: "Aminata Soumah",
+                rating: 5,
+                comment: "Mangues délicieuses ! Très sucrées et parfumées. Je recommande absolument !",
+                date: "2024-01-03"
+            }
+        ],
+
+        // Statistiques de la plateforme
+        statistics: {
+            totalProducers: 8,
+            totalProducts: 8,
+            totalTransporters: 4,
+            totalOrders: 1247,
+            totalRevenue: "2.3M GNF",
+            averageRating: 4.7,
+            satisfactionRate: "89%",
+            deliverySuccessRate: "95%"
+        },
+
+        // Zones de livraison
+        deliveryZones: [
+            "Kindia Centre",
+            "Kindia Rural", 
+            "Coyah",
+            "Forecariah",
+            "Conakry"
+        ],
+
+        // Méthodes de paiement
+        paymentMethods: [
+            "Mobile Money (Orange Money, MTN Money)",
+            "Paiement à la livraison",
+            "Virement bancaire"
+        ]
+    };
+
+    // Fonction pour afficher tous les produits
+    function showAllProducts() {
+        const modal = document.getElementById('productsModal');
+        const grid = document.getElementById('productsGrid');
+        
+        // Générer les cartes de produits avec données enrichies
+        grid.innerHTML = platformData.products.map(product => `
+            <div class="bg-white border-2 border-gray-200 rounded-2xl p-6 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="text-center mb-4">
+                    <div class="text-6xl mb-2">${product.image}</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-1">${product.name}</h3>
+                    <p class="text-sm text-gray-600 mb-2">Par ${product.producer}</p>
+                    <p class="text-sm text-gray-500 mb-3">📍 ${product.location}</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-lg font-bold text-green-600 mb-2">${product.price.toLocaleString()} GNF/${product.unit}</p>
+                    <p class="text-sm text-gray-600 mb-2">${product.description}</p>
+                    <div class="flex justify-center items-center mb-2">
+                        <span class="text-yellow-500 mr-1">⭐</span>
+                        <span class="text-sm font-semibold text-gray-700">${product.rating}</span>
+                        <span class="text-sm text-gray-500 ml-1">(${product.reviews} avis)</span>
+                    </div>
+                    <div class="flex justify-center gap-2 mb-3">
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-semibold">${product.category}</span>
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">Stock: ${product.stock}</span>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        
+        modal.classList.remove('hidden');
+    }
+
+    // Fonction pour fermer le modal des produits
+    function closeProductsModal() {
+        document.getElementById('productsModal').classList.add('hidden');
+    }
+
+    // Fonction pour ouvrir le chat IA
+    function openAIChat() {
+        document.getElementById('aiChatModal').classList.remove('hidden');
+        document.getElementById('chatInput').focus();
+    }
+
+    // Fonction pour fermer le chat IA
+    function closeAIChat() {
+        document.getElementById('aiChatModal').classList.add('hidden');
+    }
+
+    // Fonction pour envoyer un message à l'IA
+    function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const message = input.value.trim();
+        
+        if (!message) return;
+        
+        const chatMessages = document.getElementById('chatMessages');
+        
+        // Ajouter le message de l'utilisateur
+        chatMessages.innerHTML += `
+            <div class="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-xl ml-8">
+                <p class="text-blue-800"><strong>Vous:</strong> ${message}</p>
+            </div>
+        `;
+        
+        // Simuler une réponse de l'IA
+        setTimeout(() => {
+            const aiResponse = generateAIResponse(message);
+            chatMessages.innerHTML += `
+                <div class="mb-4 p-4 bg-green-50 border border-green-200 rounded-xl mr-8">
+                    <p class="text-green-800"><strong>Assistant IA:</strong> ${aiResponse}</p>
+                </div>
+            `;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 1000);
+        
+        input.value = '';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Fonction pour générer des réponses IA intelligentes
+    function generateAIResponse(message) {
+        const lowerMessage = message.toLowerCase();
+        
+        // Questions sur les prix
+        if (lowerMessage.includes('prix') || lowerMessage.includes('coût') || lowerMessage.includes('tarif')) {
+            const priceList = platformData.products.map(p => `${p.name}: ${p.price.toLocaleString()} GNF/${p.unit}`).join(', ');
+            return `Voici nos prix actuels : ${priceList}. Nos prix sont très compétitifs et incluent la qualité et la fraîcheur garanties. Le prix moyen de nos produits est de ${Math.round(platformData.products.reduce((sum, p) => sum + p.price, 0) / platformData.products.length).toLocaleString()} GNF/kg.`;
+        }
+        
+        // Questions sur les producteurs
+        if (lowerMessage.includes('producteur') || lowerMessage.includes('agriculteur') || lowerMessage.includes('cultivateur')) {
+            const topProducers = platformData.producers.sort((a, b) => b.rating - a.rating).slice(0, 3);
+            const producerList = topProducers.map(p => `${p.name} (${p.location}) - ${p.experience} d'expérience, note ${p.rating}/5`).join(', ');
+            return `Nous avons ${platformData.statistics.totalProducers} producteurs excellents sur notre plateforme ! Les meilleurs sont : ${producerList}. Tous nos producteurs sont vérifiés et utilisent des méthodes de culture respectueuses de l'environnement.`;
+        }
+        
+        // Questions sur les transporteurs/logistiques
+        if (lowerMessage.includes('transporteur') || lowerMessage.includes('livraison') || lowerMessage.includes('transport') || lowerMessage.includes('logistique')) {
+            const transporters = platformData.transporters.map(t => `${t.name} (${t.vehicle}, ${t.capacity}) - Note ${t.rating}/5, ${t.deliveries} livraisons`).join(', ');
+            return `Notre réseau de livraison compte ${platformData.statistics.totalTransporters} transporteurs professionnels : ${transporters}. Nous livrons dans ${platformData.deliveryZones.join(', ')}. Taux de réussite des livraisons : ${platformData.statistics.deliverySuccessRate}.`;
+        }
+        
+        // Questions sur les avis clients
+        if (lowerMessage.includes('avis') || lowerMessage.includes('commentaire') || lowerMessage.includes('satisfaction') || lowerMessage.includes('note')) {
+            const recentReviews = platformData.reviews.slice(0, 3).map(r => `"${r.comment}" - ${r.customer} (${r.rating}/5)`).join(' | ');
+            return `Nos clients sont très satisfaits ! Taux de satisfaction : ${platformData.statistics.satisfactionRate}, note moyenne : ${platformData.statistics.averageRating}/5. Voici quelques avis récents : ${recentReviews}.`;
+        }
+        
+        // Questions sur les produits spécifiques
+        if (lowerMessage.includes('tomate')) {
+            const tomatoes = platformData.products.find(p => p.name.toLowerCase().includes('tomate'));
+            return `Les tomates de ${tomatoes.producer} (${tomatoes.location}) sont excellentes ! Prix : ${tomatoes.price.toLocaleString()} GNF/kg, note ${tomatoes.rating}/5 avec ${tomatoes.reviews} avis. Stock disponible : ${tomatoes.stock} kg. ${tomatoes.description}.`;
+        }
+        
+        if (lowerMessage.includes('ananas')) {
+            const pineapple = platformData.products.find(p => p.name.toLowerCase().includes('ananas'));
+            return `Les ananas de ${pineapple.producer} (${pineapple.location}) sont délicieux ! Prix : ${pineapple.price.toLocaleString()} GNF/kg, note ${pineapple.rating}/5 avec ${pineapple.reviews} avis. Stock disponible : ${pineapple.stock} kg. ${pineapple.description}.`;
+        }
+        
+        if (lowerMessage.includes('banane')) {
+            const banana = platformData.products.find(p => p.name.toLowerCase().includes('banane'));
+            return `Les bananes de ${banana.producer} (${banana.location}) sont de qualité ! Prix : ${banana.price.toLocaleString()} GNF/kg, note ${banana.rating}/5 avec ${banana.reviews} avis. Stock disponible : ${banana.stock} kg. ${banana.description}.`;
+        }
+        
+        // Questions sur les statistiques
+        if (lowerMessage.includes('statistique') || lowerMessage.includes('nombre') || lowerMessage.includes('combien')) {
+            return `Voici nos statistiques impressionnantes : ${platformData.statistics.totalProducers} producteurs actifs, ${platformData.statistics.totalProducts} produits disponibles, ${platformData.statistics.totalTransporters} transporteurs, ${platformData.statistics.totalOrders} commandes traitées, chiffre d'affaires de ${platformData.statistics.totalRevenue}, taux de satisfaction de ${platformData.statistics.satisfactionRate} !`;
+        }
+        
+        // Questions sur les zones de livraison
+        if (lowerMessage.includes('zone') || lowerMessage.includes('région') || lowerMessage.includes('livrer') || lowerMessage.includes('kindia') || lowerMessage.includes('coyah') || lowerMessage.includes('forecariah')) {
+            return `Nous livrons dans ${platformData.deliveryZones.join(', ')}. Nos transporteurs couvrent toute la région avec différents types de véhicules selon la distance et le volume. Livraison généralement dans les 24h suivant la commande.`;
+        }
+        
+        // Questions sur les méthodes de paiement
+        if (lowerMessage.includes('paiement') || lowerMessage.includes('payer') || lowerMessage.includes('argent') || lowerMessage.includes('mobile money')) {
+            return `Nous acceptons plusieurs méthodes de paiement : ${platformData.paymentMethods.join(', ')}. Le paiement est sécurisé et vous pouvez payer à la livraison si vous préférez.`;
+        }
+        
+        // Questions sur la qualité
+        if (lowerMessage.includes('qualité') || lowerMessage.includes('bio') || lowerMessage.includes('frais') || lowerMessage.includes('naturel')) {
+            return `Tous nos produits sont cultivés localement par des producteurs vérifiés avec une note moyenne de ${platformData.statistics.averageRating}/5. Nous privilégions les méthodes naturelles et la qualité supérieure. Nos producteurs ont entre 2 et 15 ans d'expérience et utilisent des techniques respectueuses de l'environnement.`;
+        }
+        
+        // Questions sur les commandes
+        if (lowerMessage.includes('commande') || lowerMessage.includes('acheter') || lowerMessage.includes('panier')) {
+            return `Pour commander, vous devez d'abord vous inscrire en tant qu'acheteur. Ensuite, parcourez nos ${platformData.statistics.totalProducts} produits, ajoutez-les à votre panier et passez commande. C'est simple et sécurisé ! Vous pouvez voir tous nos produits en cliquant sur "Découvrir nos produits".`;
+        }
+        
+        // Questions sur les institutions/ONG
+        if (lowerMessage.includes('institution') || lowerMessage.includes('ong') || lowerMessage.includes('ministère') || lowerMessage.includes('gouvernement')) {
+            return `Les institutions et ONG peuvent accéder à nos données analytiques détaillées pour suivre l'impact social et économique de notre plateforme. Nous avons des outils spécialisés pour les analyses régionales, la gestion des producteurs, et les rapports statistiques. Contactez-nous pour plus d'informations sur nos services institutionnels.`;
+        }
+        
+        // Questions générales sur la plateforme
+        if (lowerMessage.includes('e.agro') || lowerMessage.includes('plateforme') || lowerMessage.includes('application') || lowerMessage.includes('site')) {
+            return `e.Agro est une plateforme innovante qui connecte ${platformData.statistics.totalProducers} producteurs, ${platformData.statistics.totalTransporters} transporteurs et de nombreux acheteurs pour créer un circuit court local. Nous avons traité ${platformData.statistics.totalOrders} commandes avec un taux de satisfaction de ${platformData.statistics.satisfactionRate}. Notre mission est de promouvoir l'agriculture locale et de faciliter l'accès aux produits frais.`;
+        }
+        
+        // Questions d'aide générale
+        if (lowerMessage.includes('aide') || lowerMessage.includes('problème') || lowerMessage.includes('question') || lowerMessage.includes('comment')) {
+            return `Je suis là pour vous aider ! Vous pouvez me poser des questions sur : nos produits et leurs prix, nos producteurs et leur expérience, nos transporteurs et zones de livraison, les avis clients, les statistiques de la plateforme, les méthodes de paiement, ou comment utiliser e.Agro. Que souhaitez-vous savoir ?`;
+        }
+        
+        // Réponse par défaut avec informations générales
+        return `Merci pour votre question ! e.Agro est une plateforme qui connecte ${platformData.statistics.totalProducers} producteurs, ${platformData.statistics.totalTransporters} transporteurs et de nombreux acheteurs. Nous avons ${platformData.statistics.totalProducts} produits disponibles avec une note moyenne de ${platformData.statistics.averageRating}/5. Posez-moi des questions plus spécifiques sur nos produits, producteurs, transporteurs, avis clients, ou statistiques et je vous donnerai des informations détaillées !`;
+    }
+
+    // Permettre d'envoyer le message avec Entrée
+    document.addEventListener('DOMContentLoaded', function() {
+        const chatInput = document.getElementById('chatInput');
+        if (chatInput) {
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        }
+    });
+
+    // Fermer les modals en cliquant à l'extérieur
+    document.addEventListener('click', function(e) {
+        if (e.target.id === 'productsModal') {
+            closeProductsModal();
+        }
+        if (e.target.id === 'aiChatModal') {
+            closeAIChat();
+        }
+    });
+</script>
+   
+</body>
+</html>

@@ -1,0 +1,128 @@
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background-color: #f7f7f7;
+  color: #333;
+}
+
+.header {
+  background: #2d7a32;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+}
+
+.logo span {
+  color: #ffd700;
+}
+
+.header nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+.header .btn {
+  background: #ffd700;
+  padding: 8px 15px;
+  color: #2d7a32;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.hero {
+  background: url("images/agro-bg.jpg") center/cover;
+  color: white;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.cta {
+  background: #ffd700;
+  color: #2d7a32;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.categories {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.cat-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.cat {
+  background: white;
+  border: 2px solid #2d7a32;
+  border-radius: 10px;
+  padding: 15px 40px;
+  font-weight: bold;
+  color: #2d7a32;
+  cursor: pointer;
+}
+
+.form-container {
+  background: white;
+  width: 400px;
+  margin: 100px auto;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.form-container input,
+.form-container select {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.form-container button {
+  background: #2d7a32;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.product-grid {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.product {
+  background: white;
+  border-radius: 10px;
+  width: 250px;
+  text-align: center;
+  padding: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.product img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.product button {
+  background: #2d7a32;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}

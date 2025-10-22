@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e.Agro - Plateforme Agricole Connectée</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.9), rgba(39, 174, 96, 0.9)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f0f0f0" width="1200" height="600"/><path fill="%23e8e8e8" d="M0 300L50 320L100 310L150 330L200 315L250 335L300 320L350 340L400 325L450 345L500 330L550 350L600 335L650 355L700 340L750 360L800 345L850 365L900 350L950 370L1000 355L1050 375L1100 360L1150 380L1200 365V600H0Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #27ae60;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #27ae60;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #2ecc71;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .user-types {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .user-types h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            border-top: 4px solid #27ae60;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: #27ae60;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #27ae60;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .dashboard-title {
+            font-size: 2rem;
+            color: #2c3e50;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-info h3 {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-info p {
+            color: #2c3e50;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .content-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-info {
+            padding: 1rem;
+        }
+
+        .product-name {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            color: #27ae60;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-stock {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .table th {
+            background: #f8f9fa;
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 2px solid #dee2e6;
+            color: #2c3e50;
+        }
+
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-bar input {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .quantity-value {
+            padding: 0.3rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .table {
+                font-size: 0.9rem;
+            }
+
+            .table th, .table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PAGE D'ACCUEIL -->
+    <div id="homePage" class="page active">
+        <header class="header">
+            <nav class="nav-container">
+                <div class="logo" onclick="showPage('homePage')">🌾 e.Agro</div>
+                <ul class="nav-links">
+                    <li><a onclick="showPage('homePage')">Accueil</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a onclick="openModal('connexion')">Connexion</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h1>Bienvenue sur e.Agro</h1>
+            <p>La plateforme qui connecte productrices, consommateurs et partenaires logistiques</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="openModal('connexion')">Se connecter</button>
+                <button class="btn btn-secondary" onclick="openModal('inscription')">S'inscrire</button>
+            </div>
+        </section>
+
+        <section class="user-types">
+            <h2>Choisissez votre espace</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">👩‍🌾</div>
+                    <h3>Productrice</h3>
+                    <p>Vendez vos produits agricoles directement aux consommateurs. Gérez votre stock et suivez vos ventes.</p>
+                    <button class="btn btn-success" onclick="login('productrice')">Accéder</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🛒</div>
+                    <h3>Acheteur</h3>
+                    <p>Achetez des produits frais directement auprès des productrices locales. Livraison ou retrait.</p>
+                    <button class="btn btn-success" onclick="login('acheteur')">Accéder</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🚚</div>
+                    <h3>Transporteur</h3>
+                    <p>Rejoignez notre réseau de livraison et gagnez des revenus en livrant des produits agricoles.</p>
+                    <button class="btn btn-success" onclick="login('transporteur')">Accéder</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🏢</div>
+                    <h3>Institution</h3>
+                    <p>Accédez aux données analytiques et suivez l'impact social et économique de la plateforme.</p>
+                    <button class="btn btn-success" onclick="login('institution')">Accéder</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2025 e.Agro - Tous droits réservés | Plateforme de commerce agricole en Guinée</p>
+        </footer>
+    </div>
+
+    <!-- DASHBOARD PRODUCTRICE -->
+    <div id="productricePage" class="page">
+        <header class="header">
+            <nav class="nav-container">
+                <div class="logo">🌾 e.Agro - Productrice</div>
+                <ul class="nav-links">
+                    <li><a onclick="showPage('productricePage')">Tableau de bord</a></li>
+                    <li><a onclick="logout()">Déconnexion</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Tableau de bord Productrice</h1>
+                <button class="btn btn-success" onclick="openModal('ajoutProduit')">➕ Ajouter un produit</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3>Produits actifs</h3>
+                        <p id="statsProduitsActifs">12</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🛍️</div>
+                    <div class="stat-info">
+                        <h3>Commandes en cours</h3>
+                        <p id="statsCommandes">5</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3>Revenus ce mois</h3>
+                        <p>850 000 GNF</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-info">
+                        <h3>Note moyenne</h3>
+                        <p>4.8/5</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Livraisons disponibles</h2>
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>N° Livraison</th>
+                            <th>Produit</th>
+                            <th>Lieu de retrait</th>
+                            <th>Destination</th>
+                            <th>Distance</th>
+                            <th>Montant</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#LIV201</td>
+                            <td>Tomates (5kg)</td>
+                            <td>Marché Madina</td>
+                            <td>Cité de l'Air, Conakry</td>
+                            <td>8 km</td>
+                            <td>15 000 GNF</td>
+                            <td>
+                                <button class="btn btn-success btn-sm" onclick="accepterLivraison('LIV201')">Accepter</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#LIV202</td>
+                            <td>Bananes (10kg)</td>
+                            <td>Kaporo Rails</td>
+                            <td>Dixinn Centre</td>
+                            <td>5 km</td>
+                            <td>10 000 GNF</td>
+                            <td>
+                                <button class="btn btn-success btn-sm" onclick="accepterLivraison('LIV202')">Accepter</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#LIV203</td>
+                            <td>Oranges (8kg)</td>
+                            <td>Hamdallaye</td>
+                            <td>Ratoma Centre</td>
+                            <td>12 km</td>
+                            <td>20 000 GNF</td>
+                            <td>
+                                <button class="btn btn-success btn-sm" onclick="accepterLivraison('LIV203')">Accepter</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Mes livraisons en cours</h2>
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>N° Livraison</th>
+                            <th>Produit</th>
+                            <th>Destination</th>
+                            <th>Contact Client</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#LIV198</td>
+                            <td>Légumes variés</td>
+                            <td>Kipé, Conakry</td>
+                            <td>+224 622 XX XX XX</td>
+                            <td><span class="badge badge-warning">En cours</span></td>
+                            <td>
+                                <button class="btn btn-success btn-sm" onclick="confirmerLivraison('LIV198')">Confirmer livraison</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#LIV195</td>
+                            <td>Riz local (25kg)</td>
+                            <td>Taouyah</td>
+                            <td>+224 628 XX XX XX</td>
+                            <td><span class="badge badge-info">Récupéré</span></td>
+                            <td>
+                                <button class="btn btn-sm">En route</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Historique des livraisons</h2>
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>N° Livraison</th>
+                            <th>Distance</th>
+                            <th>Montant</th>
+                            <th>Note client</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>13/10/2025</td>
+                            <td>#LIV190</td>
+                            <td>7 km</td>
+                            <td>12 000 GNF</td>
+                            <td>⭐⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>12/10/2025</td>
+                            <td>#LIV189</td>
+                            <td>15 km</td>
+                            <td>25 000 GNF</td>
+                            <td>⭐⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>12/10/2025</td>
+                            <td>#LIV187</td>
+                            <td>10 km</td>
+                            <td>18 000 GNF</td>
+                            <td>⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>11/10/2025</td>
+                            <td>#LIV185</td>
+                            <td>6 km</td>
+                            <td>10 000 GNF</td>
+                            <td>⭐⭐⭐⭐⭐</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD INSTITUTION -->
+    <div id="institutionPage" class="page">
+        <header class="header">
+            <nav class="nav-container">
+                <div class="logo">🌾 e.Agro - Institution</div>
+                <ul class="nav-links">
+                    <li><a onclick="showPage('institutionPage')">Tableau de bord</a></li>
+                    <li><a onclick="logout()">Déconnexion</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="dashboard">
+            <h1 class="dashboard-title">Tableau de bord Analytique - Institution</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👩‍🌾</div>
+                    <div class="stat-info">
+                        <h3>Productrices actives</h3>
+                        <p>245</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🛒</div>
+                    <div class="stat-info">
+                        <h3>Acheteurs enregistrés</h3>
+                        <p>1,856</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🚚</div>
+                    <div class="stat-info">
+                        <h3>Transporteurs</h3>
+                        <p>68</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3>Volume transactions/mois</h3>
+                        <p>125M GNF</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">Statistiques par région</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Région</th>
+                            <th>Productrices</th>
+                            <th>Acheteurs</th>
+                            <th>Transactions</th>
+                            <th>Volume (GNF)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Conakry</td>
+                            <td>89</td>
+                            <td>1,245</td>
+                            <td>3,567</td>
+                            <td>58M GNF</td>
+                        </tr>
+                        <tr>
+                            <td>Kindia</td>
+                            <td>67</td>
+                            <td>312</td>
+                            <td>1,890</td>
+                            <td>28M GNF</td>
+                        </tr>
+                        <tr>
+                            <td>Mamou</td>
+                            <td>45</td>
+                            <td>156</td>
+                            <td>987</td>
+                            <td>15M GNF</td>
+                        </tr>
+                        <tr>
+                            <td>Labé</td>
+                            <td>44</td>
+                            <td>143</td>
+                            <td>756</td>
+                            <td>24M GNF</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">Produits les plus vendus</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Rang</th>
+                            <th>Produit</th>
+                            <th>Catégorie</th>
+                            <th>Quantité vendue</th>
+                            <th>Revenus générés</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Tomates</td>
+                            <td>Légumes</td>
+                            <td>12,450 kg</td>
+                            <td>18.7M GNF</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Riz local</td>
+                            <td>Céréales</td>
+                            <td>8,900 kg</td>
+                            <td>22.3M GNF</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Bananes</td>
+                            <td>Fruits</td>
+                            <td>15,600 kg</td>
+                            <td>15.6M GNF</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Oignons</td>
+                            <td>Légumes</td>
+                            <td>7,800 kg</td>
+                            <td>11.7M GNF</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Manioc</td>
+                            <td>Tubercules</td>
+                            <td>9,200 kg</td>
+                            <td>9.2M GNF</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">Impact social</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3>Emplois créés</h3>
+                            <p>378</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👩</div>
+                        <div class="stat-info">
+                            <h3>% Femmes entrepreneures</h3>
+                            <p>89%</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <h3>Croissance mensuelle</h3>
+                            <p>+18%</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🌍</div>
+                        <div class="stat-info">
+                            <h3>Zones rurales touchées</h3>
+                            <p>42</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-success">📥 Télécharger le rapport complet</button>
+                <button class="btn btn-primary">💼 Sponsoriser un programme</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    
+    <!-- Modal Connexion -->
+    <div id="modalConnexion" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('connexion')">&times;</span>
+            <h2 style="color: #27ae60; margin-bottom: 1.5rem;">Connexion</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email ou Téléphone</label>
+                    <input type="text" placeholder="Entrez votre email ou numéro" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" placeholder="Entrez votre mot de passe" required>
+                </div>
+                <div class="form-group">
+                    <label>Type de compte</label>
+                    <select id="loginType">
+                        <option value="productrice">Productrice</option>
+                        <option value="acheteur">Acheteur</option>
+                        <option value="transporteur">Transporteur</option>
+                        <option value="institution">Institution</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Se connecter</button>
+                <p style="text-align: center; margin-top: 1rem; color: #666;">
+                    Pas de compte ? <a href="#" onclick="closeModal('connexion'); openModal('inscription'); return false;" style="color: #27ae60;">S'inscrire</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Inscription -->
+    <div id="modalInscription" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('inscription')">&times;</span>
+            <h2 style="color: #27ae60; margin-bottom: 1.5rem;">Inscription</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" placeholder="Entrez votre nom" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Entrez votre email" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" placeholder="Entrez votre numéro" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" placeholder="Créez un mot de passe" required>
+                </div>
+                <div class="form-group">
+                    <label>Type de compte</label>
+                    <select>
+                        <option value="productrice">Productrice</option>
+                        <option value="acheteur">Acheteur</option>
+                        <option value="transporteur">Transporteur</option>
+                        <option value="institution">Institution</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Créer mon compte</button>
+                <p style="text-align: center; margin-top: 1rem; color: #666;">
+                    Déjà inscrit ? <a href="#" onclick="closeModal('inscription'); openModal('connexion'); return false;" style="color: #27ae60;">Se connecter</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Ajout Produit -->
+    <div id="modalAjoutProduit" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('ajoutProduit')">&times;</span>
+            <h2 style="color: #27ae60; margin-bottom: 1.5rem;">Ajouter un produit</h2>
+            <form onsubmit="ajouterProduit(event)">
+                <div class="form-group">
+                    <label>Nom du produit</label>
+                    <input type="text" id="nomProduit" placeholder="Ex: Tomates fraîches" required>
+                </div>
+                <div class="form-group">
+                    <label>Catégorie</label>
+                    <select id="categorieProduit" required>
+                        <option value="">Sélectionner...</option>
+                        <option value="legumes">Légumes</option>
+                        <option value="fruits">Fruits</option>
+                        <option value="cereales">Céréales</option>
+                        <option value="tubercules">Tubercules</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Prix (GNF/kg)</label>
+                    <input type="number" id="prixProduit" placeholder="Ex: 10000" required>
+                </div>
+                <div class="form-group">
+                    <label>Stock disponible (kg)</label>
+                    <input type="number" id="stockProduit" placeholder="Ex: 50" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="descProduit" rows="3" placeholder="Décrivez votre produit..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Photo du produit</label>
+                    <input type="file" accept="image/*">
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%;">Publier le produit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Commander -->
+    <div id="modalCommander" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('commander')">&times;</span>
+            <h2 style="color: #27ae60; margin-bottom: 1.5rem;">Finaliser la commande</h2>
+            <form onsubmit="passerCommande(event)">
+                <div class="form-group">
+                    <label>Mode de réception</label>
+                    <select id="modeReception" required>
+                        <option value="">Sélectionner...</option>
+                        <option value="livraison">Livraison à domicile</option>
+                        <option value="retrait">Retrait chez la productrice</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Adresse de livraison</label>
+                    <input type="text" placeholder="Entrez votre adresse complète" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone de contact</label>
+                    <input type="tel" placeholder="+224..." required>
+                </div>
+                <div class="form-group">
+                    <label>Mode de paiement</label>
+                    <select required>
+                        <option value="">Sélectionner...</option>
+                        <option value="momo">Mobile Money</option>
+                        <option value="cash">Paiement à la livraison (Cash)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%;">Confirmer la commande</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Avis -->
+    <div id="modalAvis" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('avis')">&times;</span>
+            <h2 style="color: #27ae60; margin-bottom: 1.5rem;">Laisser un avis</h2>
+            <form onsubmit="laisserAvis(event)">
+                <div class="form-group">
+                    <label>Note</label>
+                    <div style="font-size: 2rem; color: #f39c12;">
+                        <span onclick="setRating(1)" style="cursor: pointer;">⭐</span>
+                        <span onclick="setRating(2)" style="cursor: pointer;">⭐</span>
+                        <span onclick="setRating(3)" style="cursor: pointer;">⭐</span>
+                        <span onclick="setRating(4)" style="cursor: pointer;">⭐</span>
+                        <span onclick="setRating(5)" style="cursor: pointer;">⭐</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Commentaire</label>
+                    <textarea rows="4" placeholder="Partagez votre expérience..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%;">Publier l'avis</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentUser = null;
+        let cart = [];
+        let products = [
+            {id: 1, nom: 'Tomates fraîches', categorie: 'legumes', prix: 10000, stock: 50, icon: '🍅'},
+            {id: 2, nom: 'Bananes', categorie: 'fruits', prix: 4000, stock: 100, icon: '🍌'},
+            {id: 3, nom: 'Oignons', categorie: 'legumes', prix: 8000, stock: 30, icon: '🧅'},
+            {id: 4, nom: 'Oranges', categorie: 'fruits', prix: 4000, stock: 80, icon: '🍊'},
+            {id: 5, nom: 'Riz local', categorie: 'cereales', prix: 12000, stock: 200, icon: '🌾'},
+            {id: 6, nom: 'Manioc', categorie: 'tubercules', prix: 5000, stock: 120, icon: '🥔'}
+        ];
+
+        // Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function login(type) {
+            currentUser = type;
+            const pageMap = {
+                'productrice': 'productricePage',
+                'acheteur': 'acheteurPage',
+                'transporteur': 'transporteurPage',
+                'institution': 'institutionPage'
+            };
+            showPage(pageMap[type]);
+            if (type === 'productrice') {
+                loadProduitsProductrice();
+            } else if (type === 'acheteur') {
+                loadProduitsMarche();
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            cart = [];
+            showPage('homePage');
+        }
+
+        // Modals
+        function openModal(type) {
+            const modalMap = {
+                'connexion': 'modalConnexion',
+                'inscription': 'modalInscription',
+                'ajoutProduit': 'modalAjoutProduit',
+                'commander': 'modalCommander',
+                'avis': 'modalAvis'
+            };
+            document.getElementById(modalMap[type]).style.display = 'flex';
+        }
+
+        function closeModal(type) {
+            const modalMap = {
+                'connexion': 'modalConnexion',
+                'inscription': 'modalInscription',
+                'ajoutProduit': 'modalAjoutProduit',
+                'commander': 'modalCommander',
+                'avis': 'modalAvis'
+            };
+            document.getElementById(modalMap[type]).style.display = 'none';
+        }
+
+        // Produits Productrice
+        function loadProduitsProductrice() {
+            const container = document.getElementById('produitsProductrice');
+            container.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <div class="product-image">${p.icon}</div>
+                    <div class="product-info">
+                        <div class="product-name">${p.nom}</div>
+                        <div class="product-price">${p.prix.toLocaleString()} GNF/kg</div>
+                        <div class="product-stock">Stock: ${p.stock} kg</div>
+                        <div class="product-actions">
+                            <button class="btn btn-sm">Modifier</button>
+                            <button class="btn btn-danger btn-sm">Supprimer</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Produits Marché
+        function loadProduitsMarche() {
+            const container = document.getElementById('produitsMarche');
+            container.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <div class="product-image">${p.icon}</div>
+                    <div class="product-info">
+                        <div class="product-name">${p.nom}</div>
+                        <div class="product-price">${p.prix.toLocaleString()} GNF/kg</div>
+                        <div class="product-stock">${p.stock} kg disponibles</div>
+                        <button class="btn btn-success btn-sm" onclick="ajouterAuPanier(${p.id})">Ajouter au panier</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Panier
+        function ajouterAuPanier(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantite++;
+            } else {
+                cart.push({...product, quantite: 1});
+            }
+            
+            updateCartCount();
+            alert('Produit ajouté au panier!');
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantite, 0);
+            document.getElementById('cartCount').textContent = `(${count})`;
+        }
+
+        function loadCart() {
+            const container = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 2rem; color: #666;">Votre panier est vide</p>';
+                document.getElementById('cartTotal').textContent = '0 GNF';
+                return;
+            }
+
+            container.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <div class="cart-item-image">${item.icon}</div>
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.nom}</div>
+                        <div class="cart-item-price">${item.prix.toLocaleString()} GNF/kg</div>
+                    </div>
+                    <div class="quantity-control">
+                        <button class="quantity-btn" onclick="changeQuantity(${index}, -1)">-</button>
+                        <span class="quantity-value">${item.quantite}</span>
+                        <button class="quantity-btn" onclick="changeQuantity(${index}, 1)">+</button>
+                    </div>
+                    <div style="font-weight: bold;">${(item.prix * item.quantite).toLocaleString()} GNF</div>
+                    <button class="btn btn-danger btn-sm" onclick="removeFromCart(${index})">🗑️</button>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.prix * item.quantite), 0);
+            document.getElementById('cartTotal').textContent = total.toLocaleString() + ' GNF';
+        }
+
+        function changeQuantity(index, change) {
+            cart[index].quantite += change;
+            if (cart[index].quantite <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartCount();
+            loadCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            loadCart();
+        }
+
+        // Forms
+        function handleLogin(e) {
+            e.preventDefault();
+            const type = document.getElementById('loginType').value;
+            closeModal('connexion');
+            login(type);
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            alert('Compte créé avec succès!');
+            closeModal('inscription');
+            openModal('connexion');
+        }
+
+        function ajouterProduit(e) {
+            e.preventDefault();
+            const newProduct = {
+                id: products.length + 1,
+                nom: document.getElementById('nomProduit').value,
+                categorie: document.getElementById('categorieProduit').value,
+                prix: parseInt(document.getElementById('prixProduit').value),
+                stock: parseInt(document.getElementById('stockProduit').value),
+                icon: getCategoryIcon(document.getElementById('categorieProduit').value)
+            };
+            products.push(newProduct);
+            loadProduitsProductrice();
+            closeModal('ajoutProduit');
+            alert('Produit ajouté avec succès!');
+            e.target.reset();
+        }
+
+        function getCategoryIcon(categorie) {
+            const icons = {
+                'legumes': '🥬',
+                'fruits': '🍎',
+                'cereales': '🌾',
+                'tubercules': '🥔'
+            };
+            return icons[categorie] || '🌿';
+        }
+
+        function passerCommande(e) {
+            e.preventDefault();
+            alert('Commande passée avec succès! Vous recevrez une confirmation par SMS.');
+            cart = [];
+            updateCartCount();
+            closeModal('commander');
+            showPage('acheteurCommandes');
+        }
+
+        function laisserAvis(e) {
+            e.preventDefault();
+            alert('Merci pour votre avis!');
+            closeModal('avis');
+        }
+
+        function setRating(stars) {
+            alert(`Vous avez donné ${stars} étoiles`);
+        }
+
+        function accepterLivraison(id) {
+            if (confirm('Voulez-vous accepter cette livraison?')) {
+                alert(`Livraison ${id} acceptée! Détails envoyés par SMS.`);
+            }
+        }
+
+        function confirmerLivraison(id) {
+            if (confirm('Confirmer que cette livraison a été effectuée?')) {
+                alert(`Livraison ${id} confirmée! Le paiement sera traité.`);
+            }
+        }
+
+        // Event listeners
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Au chargement du panier
+        document.addEventListener('DOMContentLoaded', function() {
+            const panierPage = document.getElementById('panierPage');
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.target.classList.contains('active')) {
+                        loadCart();
+                    }
+                });
+            });
+            observer.observe(panierPage, { attributes: true, attributeFilter: ['class'] });
+        });
+
+        // Recherche et filtres
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchProduct');
+            const filterCategorie = document.getElementById('filterCategorie');
+            const filterPrix = document.getElementById('filterPrix');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', filterProducts);
+            }
+            if (filterCategorie) {
+                filterCategorie.addEventListener('change', filterProducts);
+            }
+            if (filterPrix) {
+                filterPrix.addEventListener('change', filterProducts);
+            }
+        });
+
+        function filterProducts() {
+            const search = document.getElementById('searchProduct')?.value.toLowerCase() || '';
+            const categorie = document.getElementById('filterCategorie')?.value || '';
+            const prixSort = document.getElementById('filterPrix')?.value || '';
+
+            let filtered = products.filter(p => {
+                const matchSearch = p.nom.toLowerCase().includes(search);
+                const matchCategorie = !categorie || p.categorie === categorie;
+                return matchSearch && matchCategorie;
+            });
+
+            if (prixSort === 'asc') {
+                filtered.sort((a, b) => a.prix - b.prix);
+            } else if (prixSort === 'desc') {
+                filtered.sort((a, b) => b.prix - a.prix);
+            }
+
+            const container = document.getElementById('produitsMarche');
+            if (container) {
+                container.innerHTML = filtered.map(p => `
+                    <div class="product-card">
+                        <div class="product-image">${p.icon}</div>
+                        <div class="product-info">
+                            <div class="product-name">${p.nom}</div>
+                            <div class="product-price">${p.prix.toLocaleString()} GNF/kg</div>
+                            <div class="product-stock">${p.stock} kg disponibles</div>
+                            <button class="btn btn-success btn-sm" onclick="ajouterAuPanier(${p.id})">Ajouter au panier</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+    </script>
+</body>
+</html>Revenus ce mois</h3>
+                        <p id="statsRevenus">2 500 000 GNF</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-info">
+                        <h3>Note moyenne</h3>
+                        <p id="statsNote">4.5/5</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Mes produits</h2>
+                </div>
+                <div class="product-grid" id="produitsProductrice">
+                    <!-- Produits ajoutés dynamiquement -->
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Commandes récentes</h2>
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>N° Commande</th>
+                            <th>Produit</th>
+                            <th>Client</th>
+                            <th>Quantité</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#CMD001</td>
+                            <td>Tomates fraîches</td>
+                            <td>Aissatou Diallo</td>
+                            <td>5 kg</td>
+                            <td>50 000 GNF</td>
+                            <td><span class="badge badge-warning">En attente</span></td>
+                            <td>
+                                <button class="btn btn-success btn-sm">Accepter</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CMD002</td>
+                            <td>Bananes</td>
+                            <td>Fatoumata Barry</td>
+                            <td>10 kg</td>
+                            <td>40 000 GNF</td>
+                            <td><span class="badge badge-info">En livraison</span></td>
+                            <td>
+                                <button class="btn btn-sm">Suivre</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CMD003</td>
+                            <td>Oranges</td>
+                            <td>Mariama Camara</td>
+                            <td>8 kg</td>
+                            <td>32 000 GNF</td>
+                            <td><span class="badge badge-success">Livrée</span></td>
+                            <td>
+                                <button class="btn btn-sm">Détails</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MARKETPLACE ACHETEUR -->
+    <div id="acheteurPage" class="page">
+        <header class="header">
+            <nav class="nav-container">
+                <div class="logo">🌾 e.Agro - Marché</div>
+                <ul class="nav-links">
+                    <li><a onclick="showPage('acheteurPage')">Marché</a></li>
+                    <li><a onclick="showPage('acheteurCommandes')">Mes commandes</a></li>
+                    <li><a onclick="showPage('panierPage')">🛒 Panier <span id="cartCount">(0)</span></a></li>
+                    <li><a onclick="logout()">Déconnexion</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Marché des produits agricoles</h1>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Rechercher un produit..." id="searchProduct">
+                <div class="filter-group">
+                    <select id="filterCategorie">
+                        <option value="">Toutes catégories</option>
+                        <option value="legumes">Légumes</option>
+                        <option value="fruits">Fruits</option>
+                        <option value="cereales">Céréales</option>
+                        <option value="tubercules">Tubercules</option>
+                    </select>
+                    <select id="filterPrix">
+                        <option value="">Trier par prix</option>
+                        <option value="asc">Prix croissant</option>
+                        <option value="desc">Prix décroissant</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">Produits disponibles</h2>
+                <div class="product-grid" id="produitsMarche">
+                    <!-- Produits ajoutés dynamiquement -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE PANIER -->
+    <div id="panierPage" class="page">
+        <header class="header">
+            <nav class="nav-container">
+                <div class="logo">🌾 e.Agro - Panier</div>
+                <ul class="nav-links">
+                    <li><a onclick="showPage('acheteurPage')">Retour au marché</a></li>
+                    <li><a onclick="logout()">Déconnexion</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="dashboard">
+            <h1 class="dashboard-title">Mon Panier</h1>
+
+            <div class="content-section">
+                <div id="cartItems">
+                    <!-- Articles du panier -->
+                </div>
+                <div style="text-align: right; margin-top: 2rem;">
+                    <h2 style="color: #27ae60;">Total: <span id="cartTotal">0 GNF</span></h2>
+                    <button class="btn btn-success" onclick="openModal('commander')" style="margin-top: 1rem;">Passer la commande</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE COMMANDES ACHETEUR -->
+    <div id="acheteurCommandes" class="page">
+        <header class="header">
+            <nav class="nav-container">
+                <div class="logo">🌾 e.Agro - Mes Commandes</div>
+                <ul class="nav-links">
+                    <li><a onclick="showPage('acheteurPage')">Marché</a></li>
+                    <li><a onclick="showPage('acheteurCommandes')">Mes commandes</a></li>
+                    <li><a onclick="logout()">Déconnexion</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="dashboard">
+            <h1 class="dashboard-title">Mes Commandes</h1>
+
+            <div class="content-section">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>N° Commande</th>
+                            <th>Date</th>
+                            <th>Produits</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#CMD105</td>
+                            <td>12/10/2025</td>
+                            <td>Tomates, Oignons</td>
+                            <td>85 000 GNF</td>
+                            <td><span class="badge badge-info">En livraison</span></td>
+                            <td>
+                                <button class="btn btn-sm">Suivre</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CMD104</td>
+                            <td>10/10/2025</td>
+                            <td>Bananes, Oranges</td>
+                            <td>60 000 GNF</td>
+                            <td><span class="badge badge-success">Livrée</span></td>
+                            <td>
+                                <button class="btn btn-sm" onclick="openModal('avis')">Laisser un avis</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD TRANSPORTEUR -->
+    <div id="transporteurPage" class="page">
+        <header class="header">
+            <nav class="nav-container">
+                <div class="logo">🌾 e.Agro - Transporteur</div>
+                <ul class="nav-links">
+                    <li><a onclick="showPage('transporteurPage')">Tableau de bord</a></li>
+                    <li><a onclick="logout()">Déconnexion</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="dashboard">
+            <h1 class="dashboard-title">Tableau de bord Transporteur</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3>Livraisons en cours</h3>
+                        <p>3</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <h3>Livraisons terminées</h3>
+                        <p>47</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3>

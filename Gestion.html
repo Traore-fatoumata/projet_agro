@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des commandes</title>
+    <style>
+          body{
+            margin: 0;
+            font-family: "poppins", sans-serif;
+            background-color: gainsboro;
+             }
+             .container {
+                bottom: 12px;
+                background-color: darkgreen;
+                cursor: pointer;
+                font-size: 15px;
+                font-weight: bold;
+                height: 50px;
+               
+                border-radius: 10px;
+             }
+             .barre-tache {
+                width: 220px;
+                background-color: gainsboro;
+                color: black;
+                height: 100vh;
+                position: fixed;
+                top: 0;
+                left: 0;
+                padding-top: 30px;
+             }
+             .barre-tache h2 {
+                text-align: center;
+                margin-bottom: 20px;
+             }
+             .barre-tache a {
+                display: block;
+                color: white;
+                text-decoration: none;
+                padding: 12px 20px;
+                margin: 5px 0;
+                border-radius: 5px;
+                transition: 0.3s;
+                }
+                .main {
+                    margin-left: 240px;
+                    padding: 20px;
+                }
+                .header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                   
+                }
+                .logot:hover {
+                    background-color: white;
+                    text-decoration: none;
+                    
+                }
+                h1 {
+                    color: black;
+                }
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    background-color: white;
+                    border-radius: 10px;
+                    overflow: hidden;
+                    padding: 12px 20px;
+        
+                }
+                th {
+                    background-color: white;
+                    color: black;
+                    padding: 12px 20px;
+                    justify-content: space-between;
+                   margin: 20px 10px;
+                   gap: 10px;
+                   
+                   
+                }
+                .F {
+                  text-align: center;
+                  flex-direction: column;
+
+                }
+                .footer {
+                  text-align: left;
+                  padding: 12px 20px;
+
+                }
+             
+    </style>
+   
+</head>
+<body>
+   <!----------MENU PRINCIPAL------------>
+    <nav>
+      <div class="barre-tache">
+        <h2>e-Agro</h2>   
+        <div class="container">
+            <a href="#">Tableau de bord</a>
+        </div>
+          <div class="container">
+            <a href="#">Mes produits</a>
+          </div>
+            <div class="container">
+                <a href="#">Commande</a>
+           </div>
+            <div class="container">
+                <a href="#">Avis clients</a>
+           </div>
+            <div class="container">
+                <a href="#">Statistiques</a>
+           </div>
+    </nav>
+      <!----------CONTENU PRINCIPAL------------->
+      <div class="main">
+        <div class="header">
+           <h1>Gestion des commandes</h1>
+           <button class="logo">Deconnection</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>N commande</th>
+                    <th>Date</th>
+                    <th>Produit</th>
+                    <th>Client</th>
+                    <th>Telephone</th>
+                    <th>Montant</th>
+                    <th>Livraison</th>
+                    <th>Statut</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#CMD001</td>
+                    <td>13/10/2025</td>
+                    <td>Ananas</td>
+                    <td>Fatoumata</td>
+                    <td>622232435</td>
+                    <td>1500fg/kg</td>
+                    <td>livraison</td>
+                    <td class="Statut-attente">Attente</td>
+                    <td><button>Voir</button></td>
+                </tr>
+                <tr>
+                    <td>#CMD002</td>
+                    <td>14/10/2025</td>
+                    <td>Pommes</td>
+                    <td>Mariame</td>
+                    <td>624232443</td>
+                    <td>1500fg/kg</td>
+                    <td>Retrait</td>
+                    <td class="Statut-confirmé">Confirmé</td>
+                    <td><button>Voir</button></td>
+                </tr>
+                 <tr>
+                    <td>#CMD003</td>
+                    <td>15/10/2025</td>
+                    <td>Tomate</td>
+                    <td>Tenenké</td>
+                    <td>624232445</td>
+                    <td>2500fg/kg</td>
+                    <td>Retrait</td>
+                    <td class="Statut-confirmé">Confirmé</td>
+                    <td><button>Voir</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <footer>
+            <div class="footer">
+                <header>Contacts</header>
+                <p>Telephone <br>E-mail <br> WhatsApp</p>
+            </div>
+            <div class="F">Ministère de l'Agriculture et de l'elevage</div>
+        </footer>
+    </div>
+</body>
+</html>

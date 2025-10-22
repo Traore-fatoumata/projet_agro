@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rapports Régionaux - Institution</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="border-2 border-slate-700 rounded-3xl mx-auto p-5 bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white px-12 py-6 shadow-lg sticky top-0 z-50 flex justify-between items-center h-10">
+        <img src="../images/LOGO eAgro.png" alt="logo" class="w-20">
+        <div class="flex gap-4">
+            <a href="tableauBord.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Tableau de Bord</a>
+            <a href="mesDonnees.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Mes Données</a>
+            <a href="gestionProducteurs.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Producteurs</a>
+            <a href="analysesAgricoles.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Analyses</a>
+            <a href="communication.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Communication</a>
+            <a href="../src/connexion.html" class="bg-red-600 text-white px-6 py-3 rounded-xl text-base font-semibold hover:bg-red-700 transition-colors duration-300">Se déconnecter</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-8 py-12">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-4xl font-bold text-gray-800">Rapports Régionaux</h1>
+                <p class="text-gray-600 mt-2">Ministère de l'Agriculture - Région de Kindia</p>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="generateReport()" class="bg-green-600 text-white px-6 py-3 rounded-xl text-lg font-semibold hover:bg-green-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    📊 Générer Rapport
+                </button>
+                <button onclick="exportReport()" class="bg-blue-600 text-white px-6 py-3 rounded-xl text-lg font-semibold hover:bg-blue-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    📤 Exporter
+                </button>
+            </div>
+        </div>
+
+        <!-- Report Filters -->
+        <div class="bg-white rounded-2xl p-6 shadow-lg mb-8">
+            <h2 class="text-xl font-bold mb-4 text-gray-800">Paramètres du Rapport</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Période</label>
+                    <select class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="7">7 derniers jours</option>
+                        <option value="30" selected>30 derniers jours</option>
+                        <option value="90">3 derniers mois</option>
+                        <option value="365">12 derniers mois</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Type de rapport</label>
+                    <select class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="general">Général</option>
+                        <option value="production">Production</option>
+                        <option value="commercialisation">Commercialisation</option>
+                        <option value="producteurs">Producteurs</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Zone</label>
+                    <select class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="">Toutes les zones</option>
+                        <option value="kindia_centre">Kindia Centre</option>
+                        <option value="kindia_rural">Kindia Rural</option>
+                        <option value="coyah">Coyah</option>
+                        <option value="forecariah">Forecariah</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors duration-300">
+                        Générer
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Summary -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-gray-600">Production Totale</p>
+                        <p class="text-3xl font-bold text-green-600">89.2T</p>
+                        <p class="text-sm text-gray-500">+15% vs mois dernier</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <span class="text-green-600 text-xl">🌾</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-gray-600">Revenus Générés</p>
+                        <p class="text-3xl font-bold text-blue-600">45.2M</p>
+                        <p class="text-sm text-gray-500">GNF ce mois</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <span class="text-blue-600 text-xl">💰</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-gray-600">Producteurs Actifs</p>
+                        <p class="text-3xl font-bold text-orange-600">156</p>
+                        <p class="text-sm text-gray-500">+8% vs mois dernier</p>
+                    </div>
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                        <span class="text-orange-600 text-xl">👨‍🌾</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-gray-600">Commandes Traitées</p>
+                        <p class="text-3xl font-bold text-purple-600">2,847</p>
+                        <p class="text-sm text-gray-500">+12% vs mois dernier</p>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                        <span class="text-purple-600 text-xl">📦</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Sections -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Production by Zone -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Production par Zone</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-green-500 rounded-full mr-3"></div>
+                            <span class="text-gray-700">Kindia Centre</span>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-gray-800">32.5T</p>
+                            <p class="text-sm text-gray-500">36% du total</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-blue-500 rounded-full mr-3"></div>
+                            <span class="text-gray-700">Kindia Rural</span>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-gray-800">28.7T</p>
+                            <p class="text-sm text-gray-500">32% du total</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-orange-500 rounded-full mr-3"></div>
+                            <span class="text-gray-700">Coyah</span>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-gray-800">18.0T</p>
+                            <p class="text-sm text-gray-500">20% du total</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-purple-500 rounded-full mr-3"></div>
+                            <span class="text-gray-700">Forecariah</span>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-gray-800">10.0T</p>
+                            <p class="text-sm text-gray-500">12% du total</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Cultures -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Top Cultures</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🍅</span>
+                            <div>
+                                <p class="font-semibold text-gray-800">Tomates</p>
+                                <p class="text-sm text-gray-500">156 producteurs</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-green-600">35.2T</p>
+                            <p class="text-sm text-gray-500">39%</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🍍</span>
+                            <div>
+                                <p class="font-semibold text-gray-800">Ananas</p>
+                                <p class="text-sm text-gray-500">134 producteurs</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-green-600">28.5T</p>
+                            <p class="text-sm text-gray-500">32%</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🍌</span>
+                            <div>
+                                <p class="font-semibold text-gray-800">Bananes</p>
+                                <p class="text-sm text-gray-500">98 producteurs</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-green-600">15.8T</p>
+                            <p class="text-sm text-gray-500">18%</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🥔</span>
+                            <div>
+                                <p class="font-semibold text-gray-800">Pommes de terre</p>
+                                <p class="text-sm text-gray-500">87 producteurs</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-green-600">9.7T</p>
+                            <p class="text-sm text-gray-500">11%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Analysis -->
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Seasonal Trends -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Tendances Saisonnières</h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Pic de production</span>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Nov - Jan</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Période de plantation</span>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">Juin - Août</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Saison sèche</span>
+                        <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">Mars - Mai</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market Analysis -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Analyse du Marché</h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Prix moyen/kg</span>
+                        <span class="font-semibold text-gray-800">2,500 GNF</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Demande croissante</span>
+                        <span class="text-green-600 font-semibold">+18%</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Export potentiel</span>
+                        <span class="text-blue-600 font-semibold">25%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Recommandations</h3>
+                <div class="space-y-3">
+                    <div class="p-3 bg-green-50 border border-green-200 rounded-xl">
+                        <p class="text-sm text-green-800">✅ Augmenter la production de tomates</p>
+                    </div>
+                    <div class="p-3 bg-blue-50 border border-blue-200 rounded-xl">
+                        <p class="text-sm text-blue-800">💡 Développer l'export vers Conakry</p>
+                    </div>
+                    <div class="p-3 bg-yellow-50 border border-yellow-200 rounded-xl">
+                        <p class="text-sm text-yellow-800">⚠️ Diversifier les cultures</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Options -->
+        <div class="mt-12 bg-white rounded-2xl p-6 shadow-lg">
+            <h3 class="text-xl font-bold mb-4 text-gray-800">Options d'Export</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <button onclick="exportPDF()" class="flex items-center justify-center p-4 border-2 border-red-200 rounded-xl hover:bg-red-50 transition-colors duration-300">
+                    <span class="text-red-600 text-2xl mr-3">📄</span>
+                    <div class="text-left">
+                        <p class="font-semibold text-gray-800">Export PDF</p>
+                        <p class="text-sm text-gray-500">Rapport complet</p>
+                    </div>
+                </button>
+                <button onclick="exportExcel()" class="flex items-center justify-center p-4 border-2 border-green-200 rounded-xl hover:bg-green-50 transition-colors duration-300">
+                    <span class="text-green-600 text-2xl mr-3">📊</span>
+                    <div class="text-left">
+                        <p class="font-semibold text-gray-800">Export Excel</p>
+                        <p class="text-sm text-gray-500">Données brutes</p>
+                    </div>
+                </button>
+                <button onclick="exportCSV()" class="flex items-center justify-center p-4 border-2 border-blue-200 rounded-xl hover:bg-blue-50 transition-colors duration-300">
+                    <span class="text-blue-600 text-2xl mr-3">📋</span>
+                    <div class="text-left">
+                        <p class="font-semibold text-gray-800">Export CSV</p>
+                        <p class="text-sm text-gray-500">Format simple</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function generateReport() {
+            alert('Génération du rapport régional...');
+        }
+
+        function exportReport() {
+            alert('Export du rapport...');
+        }
+
+        function exportPDF() {
+            alert('Export PDF lancé');
+        }
+
+        function exportExcel() {
+            alert('Export Excel lancé');
+        }
+
+        function exportCSV() {
+            alert('Export CSV lancé');
+        }
+    </script>
+</body>
+</html>

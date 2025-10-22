@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ananas frais</title>
+    <style>
+           
+        body {
+            font-size: Arial, sans-serif;
+            background-color: cadetblue;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+          .produit {
+            max-width: 700px;
+            background-color: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0,1);
+            text-align: center;
+          }
+          .produit img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+          }
+          .produit h2 {
+            color: darkgoldenrod;
+            font-size: 22px;
+           margin: 15px 0 5px;
+          }
+          .produit p {
+            margin: 5px;
+            color: brown;
+          }
+          .prix {
+            color: cadetblue;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 10px 0;
+          }
+          .form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+          }
+          .form input, .form select {
+              padding: 8px 12px;
+              border: 1px solid black;
+              border-radius: 5px;
+              font-size: 14px;
+              outline: none;
+          }
+          .form button {
+            background-color: darkgreen;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+          }
+          .form button:hover {
+             background-color: darkolivegreen;
+          }
+          .footer {
+            margin-top: 15px;
+            color: mediumblue;
+            font-size: 14px;
+            text-align: center;
+            }
+          /* media tablette */
+          @media screen and (min-width: 769px) and (min-width:1024) {
+            .container {
+              background-color: brown;
+            }
+          }
+          /* media ordinateur */
+          @media screen and (min-width: 1025px){
+            .container {
+              background-color: blue;
+            }  
+          }
+          
+    </style>
+</head>
+<body>
+    <div class="produit">
+        <img src="Ananas.jpg" alt="">
+        <h2>Ananas frais</h2>
+        <p>produit à kindia</p>
+        <p class="prix">1500 GNF</p>
+        <div class="form">
+            <label for="quantité">Quantité: </label>
+            <input type="number" name="quantité" id="quantité" min="1">
+
+            <label for="unité">Unité:</label>
+            <select name="unité" id="unité">
+               <option value="kg">kg</option>
+               <option value="pièce">pièce</option>
+           </select>
+           <button>Ajouter au panier</button>
+            </div>
+           <div class="footer">
+             produit disponible-fraichement recolté à kindia
+          </div>
+    </div>
+</body>
+</html>

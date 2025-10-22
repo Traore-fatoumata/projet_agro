@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="border-2 border-slate-700 rounded-3xl mx-auto p-5">
+   <!-- PAGE ACCUEIL -->
+    <div id="homePage" class="page active">
+          <header class="bg-white px-12 py-6 shadow-lg sticky top-0 z-50 flex justify-between items-center h-10">
+            <img src="../images/LOGO eAgro.png" alt="logo" class="w-20">
+            <a href="connexion.html" class="bg-green-600 text-white px-10 py-3 border-none rounded-3xl text-base font-semibold cursor-pointer transition-all duration-300 hover:bg-green-700 hover:-translate-y-1">Retour</a>
+    </header>
+  <main>
+    <!-- Bloc de inscription -->
+  <div class="bg-gradient-to-br from-gray-100 to-gray-300 rounded-3xl p-10 max-w-full mx-auto my-10 shadow-lg">
+    <h2 class="text-center text-3xl font-bold mb-8">S'INSCRIRE</h2>
+    <div> <p class="text-center text-base font-bold mb-8">ACCÉDER FACILEMENT À VOTRE ESPACE PERSONNEL<br>
+    POUR GÉRER VOS FRAITS EN TOUTE SÉCURITÉ</p>
+    </div>
+    <form>
+     <form>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+    <div class="inscription">
+      <label for="nom" class="font-semibold mb-2 block text-base">Nom :</label>
+      <input type="text" id="nom" placeholder="traore" required class="w-4/5 p-3 rounded-xl border-none bg-gray-200 text-base mb-2">
+    </div>
+    <div class="inscription">
+      <label for="prenom" class="font-semibold mb-2 block text-base">Prenom :</label>
+      <input type="text" id="prenom" placeholder="Fatoumata" required class="w-4/5 p-3 rounded-xl border-none bg-gray-200 text-base mb-2">
+    </div>
+    <div class="inscription">
+      <label for="email" class="font-semibold mb-2 block text-base">EMAIL :</label>
+      <input type="email" id="email" placeholder="trass1234@gmail.com" required class="w-4/5 p-3 rounded-xl border-none bg-gray-200 text-base mb-2">
+    </div>
+    <div class="inscription">
+      <label for="tel" class="font-semibold mb-2 block text-base">Telephone:</label>
+      <input type="text" id="tel" placeholder="622-12-41-12" required class="w-4/5 p-3 rounded-xl border-none bg-gray-200 text-base mb-2">
+    </div>
+     <div class="connexion">
+          <label class="font-semibold mb-2 block text-base">TYPE DE COMPTE :</label>
+              <select name="type-compte" id="type-compte" required class="w-4/5 p-3 rounded-xl border-none bg-gray-200 text-base mb-2">
+                        <option value="productrice">Productrice</option>
+                        <option value="acheteur">Acheteur</option>
+                        <option value="transporteur">Transporteur</option>
+                        <option value="institution">Institution</option>
+              </select>
+        </div>
+    <div class="inscription">
+      <label for="password" class="font-semibold mb-2 block text-base">MOT DE PASSE :</label>
+      <input type="password" id="password" placeholder="trass1234" required class="w-4/5 p-3 rounded-xl border-none bg-gray-200 text-base mb-2">
+    </div>
+    <div class="inscription">
+      <label for="confirm-password" class="font-semibold mb-2 block text-base">Confirmer mot de passe :</label>
+      <input type="password" id="confirm-password" placeholder="trass1234" required class="w-4/5 p-3 rounded-xl border-none bg-gray-200 text-base mb-2">
+    </div>
+    <!-- Le bouton en dehors des colonnes -->
+    <button type="submit" class="col-span-1 md:col-span-2 bg-green-600 text-white text-xl font-bold border-none rounded-2xl py-4 mx-auto cursor-pointer flex items-center justify-center gap-3 w-2/5 hover:bg-green-700 transition-colors duration-300">✔ Se connecter</button>
+  </div>
+</form>
+
+  </main>
+
+       
+  <footer class="bg-white text-black text-center p-8 grid gap-1 items-center justify-center grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+    <div class="col">
+      <div class="logo">
+                <img src="../images/LOGO eAgro.png" alt="logo" class="w-20">
+        <div class="leaf"></div>
+      </div>
+      <p>Votre marketplace pour produits agricoles locaux.<br>
+      Qualité, fraîcheur et circuits courts.</p>
+    </div>
+
+    <div class="col">
+      <h3 class="text-lg font-bold mb-2">NOS CONTACTS</h3>
+      <p>6544332234<br>
+      E-mail : trass1234@gmail.com<br>
+      WhatsApp : 654321234</p>
+    </div>
+
+    <div class="col">
+      <h3 class="text-lg font-bold mb-2">NOS PARTENAIRES</h3>
+      <p>Ministère des agricultures<br>
+      Les Logistiques de transport<br>
+      Les ONG</p>
+    </div>
+
+    <div class="col">
+      <h3 class="text-lg font-bold mb-2">SITE WEB</h3>
+       <p>📱 LinkedIn<br>🐦 Twitter<br>📘 Facebook</p>
+      <div class="social">
+        <i></i>
+        <i></i>
+        <br><br>
+        <i></i>
+      </div>
+    </div> 
+  </footer>   
+
+<script>
+window.onload = function() {
+  var form = document.querySelector('form');
+  if(form) {
+    form.onsubmit = function(e) {
+      var email = document.getElementById('email').value;
+      var password = document.getElementById('password').value;
+      var confirm = document.getElementById('confirm-password').value;
+      if(!email || !password || !confirm) {
+        alert('Veuillez remplir tous les champs.');
+        return false;
+      }
+      if(password !== confirm) {
+        alert('Les mots de passe ne correspondent pas.');
+        return false;
+      }
+      // Ici, le formulaire sera envoyé au serveur pour vérification et enregistrement
+      // Si tu utilises un backend, c'est lui qui vérifiera si l'email existe déjà, etc.
+      alert('Inscription réussie !');
+      // return true pour envoyer le formulaire
+    };
+  }
+};
+</script>
+</body>
+</html>

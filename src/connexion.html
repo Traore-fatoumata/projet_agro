@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="border-2 border-slate-700 rounded-3xl mx-auto p-5">
+   <!-- PAGE ACCUEIL -->
+    <div id="homePage" class="page active">
+          <header class="bg-white px-12 py-6 shadow-lg sticky top-0 z-50 flex justify-between items-center h-10">
+            <img src="../images/LOGO eAgro.png" alt="logo" class="w-20">
+            <a href="inscription.html" class="bg-green-600 text-white px-10 py-3 border-none rounded-3xl text-base font-semibold cursor-pointer transition-all duration-300 hover:bg-green-700 hover:-translate-y-1">S'inscrire</a>
+    </header>
+  <!-- Bloc de connexion -->
+    <main>
+       <div class="text-center bg-gradient-to-br from-gray-100 to-gray-300 rounded-3xl p-10 max-w-full mx-auto my-10 shadow-lg">
+    <h2 class="font-bold text-3xl mb-8">SE CONNECTER</h2>
+    <div> <p class="text-sm font-bold mb-8">ACCÉDER FACILEMENT À VOTRE ESPACE PERSONNEL<br>
+    POUR GÉRER VOS FRAITS EN TOUTE SÉCURITÉ</p>
+    </div>
+    <form>
+     <div class="w-2/5 lg:w-3/5 md:w-4/5 mx-auto">
+       <div class="connexion mb-4">
+        <label for="email" class="block text-left text-sm my-2 text-gray-800">EMAIL :</label>
+          <input type="email" id="email" placeholder="trass1234@gmail.com" required class="w-full p-3 rounded-xl border-none bg-gray-200 text-base text-gray-600">
+      </div >
+      <div class="connexion mb-4">
+        <label for="password" class="block text-left text-sm my-2 text-gray-800">MOT DE PASSE :</label>
+          <input type="password" id="password" placeholder="trass1234" required class="w-full p-3 rounded-xl border-none bg-gray-200 text-base text-gray-600">
+      </div>
+      <div class="connexion mb-4">
+          <label class="block text-left text-sm my-2 text-gray-800">TYPE DE COMPTE :</label>
+              <select name="type-compte" id="type-compte" required class="w-full p-3 rounded-xl border-none bg-gray-200 text-base text-gray-600">
+                        <option value="productrice">Productrice</option>
+                        <option value="acheteur">Acheteur</option>
+                        <option value="transporteur">Transporteur</option>
+                        <option value="transporteur">Institution</option>
+              </select>
+        </div>
+      <div class="connexion">
+        <button type="submit" class="bg-green-600 text-white border-none rounded-xl py-3 px-5 mx-5 text-base font-bold cursor-pointer w-1/2 hover:bg-green-700 transition-colors duration-300">✔ Se connecter</button>
+    </div>
+       
+     </div>
+      </form>
+  </div>
+    </main>
+
+
+       
+       <footer class="bg-white text-black text-center p-8 grid gap-1 items-center justify-center grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+    <div class="col">
+      <div class="logo">
+                <img src="../images/LOGO eAgro.png" alt="logo" class="w-20">
+        <div class="leaf"></div>
+      </div>
+      <p>Votre marketplace pour produits agricoles locaux.<br>
+      Qualité, fraîcheur et circuits courts.</p>
+    </div>
+
+    <div class="col">
+      <h3 class="text-lg font-bold mb-2">NOS CONTACTS</h3>
+      <p>6544332234<br>
+      E-mail : trass1234@gmail.com<br>
+      WhatsApp : 654321234</p>
+    </div>
+
+    <div class="col">
+      <h3 class="text-lg font-bold mb-2">NOS PARTENAIRES</h3>
+      <p>Ministère des agricultures<br>
+      Les Logistiques de transport<br>
+      Les ONG</p>
+    </div>
+
+    <div class="col">
+      <h3 class="text-lg font-bold mb-2">SITE WEB</h3>
+       <p>📱 LinkedIn<br>🐦 Twitter<br>📘 Facebook</p>
+      <div class="social">
+        <i></i>
+        <i></i>
+        <br><br>
+        <i></i>
+      </div>
+    </div> 
+  </footer>   
+
+<script>
+// Affiche une alerte simple lors de la connexion
+function ConnexionAlert() {
+  alert('Connexion réussie !');
+}
+window.onload = function() {
+  var form = document.querySelector('form');
+  if(form) {
+    form.onsubmit = function() {
+      ConnexionAlert();
+      // Pour ne pas envoyer le formulaire, ajoute : return false;
+      // Pour envoyer le formulaire, ne rien mettre ou return true;
+    };
+  }
+};
+</script>
+</body>
+</html>

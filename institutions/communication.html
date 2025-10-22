@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Communication - Institution</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="border-2 border-slate-700 rounded-3xl mx-auto p-5 bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white px-12 py-6 shadow-lg sticky top-0 z-50 flex justify-between items-center h-10">
+        <img src="../images/LOGO eAgro.png" alt="logo" class="w-20">
+        <div class="flex gap-4">
+            <a href="tableauBord.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Tableau de Bord</a>
+            <a href="mesDonnees.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Mes Données</a>
+            <a href="rapportsRegion.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Rapports</a>
+            <a href="gestionProducteurs.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Producteurs</a>
+            <a href="analysesAgricoles.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Analyses</a>
+            <a href="../src/connexion.html" class="bg-red-600 text-white px-6 py-3 rounded-xl text-base font-semibold hover:bg-red-700 transition-colors duration-300">Se déconnecter</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-8 py-12">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-4xl font-bold text-gray-800">Communication</h1>
+                <p class="text-gray-600 mt-2">Ministère de l'Agriculture - Région de Kindia</p>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="sendMessage()" class="bg-green-600 text-white px-6 py-3 rounded-xl text-lg font-semibold hover:bg-green-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    📢 Envoyer Message
+                </button>
+                <button onclick="createAnnouncement()" class="bg-blue-600 text-white px-6 py-3 rounded-xl text-lg font-semibold hover:bg-blue-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    📢 Créer Annonce
+                </button>
+            </div>
+        </div>
+
+        <!-- Communication Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-gray-600">Messages Envoyés</p>
+                        <p class="text-3xl font-bold text-blue-600">1,247</p>
+                        <p class="text-sm text-gray-500">Ce mois</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <span class="text-blue-600 text-xl">📨</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-gray-600">Taux de Lecture</p>
+                        <p class="text-3xl font-bold text-green-600">89%</p>
+                        <p class="text-sm text-gray-500">+5% vs mois dernier</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <span class="text-green-600 text-xl">👁️</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-gray-600">Annonces Actives</p>
+                        <p class="text-3xl font-bold text-orange-600">12</p>
+                        <p class="text-sm text-gray-500">En cours</p>
+                    </div>
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                        <span class="text-orange-600 text-xl">📢</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-gray-600">Alertes Météo</p>
+                        <p class="text-3xl font-bold text-purple-600">3</p>
+                        <p class="text-sm text-gray-500">Cette semaine</p>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                        <span class="text-purple-600 text-xl">🌦️</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Communication Tools -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- Quick Message -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h2 class="text-xl font-bold mb-4 text-gray-800">Message Rapide</h2>
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Destinataires</label>
+                        <select class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            <option value="">Sélectionner un groupe</option>
+                            <option value="all">Tous les producteurs</option>
+                            <option value="tomates">Producteurs de tomates</option>
+                            <option value="ananas">Producteurs d'ananas</option>
+                            <option value="bananes">Producteurs de bananes</option>
+                            <option value="kindia_centre">Kindia Centre</option>
+                            <option value="kindia_rural">Kindia Rural</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Type de message</label>
+                        <select class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            <option value="info">Information générale</option>
+                            <option value="alert">Alerte importante</option>
+                            <option value="weather">Alerte météo</option>
+                            <option value="market">Information marché</option>
+                            <option value="training">Formation</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Message</label>
+                        <textarea rows="4" placeholder="Tapez votre message ici..." class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent"></textarea>
+                    </div>
+                    <div class="flex gap-4">
+                        <button type="button" onclick="sendSMS()" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors duration-300">
+                            📱 Envoyer SMS
+                        </button>
+                        <button type="button" onclick="sendEmail()" class="flex-1 bg-green-600 text-white py-3 rounded-xl font-semibold hover:bg-green-700 transition-colors duration-300">
+                            📧 Envoyer Email
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Announcements -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h2 class="text-xl font-bold mb-4 text-gray-800">Annonces Actives</h2>
+                <div class="space-y-4">
+                    <div class="p-4 bg-green-50 border border-green-200 rounded-xl">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-semibold text-green-800">Formation sur les techniques d'irrigation</h3>
+                                <p class="text-sm text-green-600 mt-1">15 Janvier 2024 - 156 vues</p>
+                            </div>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Actif</span>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-blue-50 border border-blue-200 rounded-xl">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-semibold text-blue-800">Nouveaux prix de marché</h3>
+                                <p class="text-sm text-blue-600 mt-1">12 Janvier 2024 - 234 vues</p>
+                            </div>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">Actif</span>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-yellow-50 border border-yellow-200 rounded-xl">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-semibold text-yellow-800">Alerte météo - Pluies attendues</h3>
+                                <p class="text-sm text-yellow-600 mt-1">10 Janvier 2024 - 189 vues</p>
+                            </div>
+                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">Actif</span>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-purple-50 border border-purple-200 rounded-xl">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-semibold text-purple-800">Réunion mensuelle des producteurs</h3>
+                                <p class="text-sm text-purple-600 mt-1">8 Janvier 2024 - 98 vues</p>
+                            </div>
+                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">Actif</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message History -->
+        <div class="bg-white rounded-2xl p-6 shadow-lg mb-8">
+            <h2 class="text-xl font-bold mb-4 text-gray-800">Historique des Messages</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Date</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Type</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Destinataires</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Message</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Statut</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50 transition-colors duration-200">
+                            <td class="px-6 py-4 text-sm text-gray-500">15 Jan 2024</td>
+                            <td class="px-6 py-4">
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">Info</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-900">Tous les producteurs</td>
+                            <td class="px-6 py-4 text-sm text-gray-900">Formation sur les techniques d'irrigation</td>
+                            <td class="px-6 py-4">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Envoyé</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <button onclick="viewMessage(1)" class="bg-blue-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-blue-700 transition-colors duration-200">Voir</button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors duration-200">
+                            <td class="px-6 py-4 text-sm text-gray-500">12 Jan 2024</td>
+                            <td class="px-6 py-4">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Marché</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-900">Producteurs de tomates</td>
+                            <td class="px-6 py-4 text-sm text-gray-900">Nouveaux prix de marché</td>
+                            <td class="px-6 py-4">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Envoyé</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <button onclick="viewMessage(2)" class="bg-blue-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-blue-700 transition-colors duration-200">Voir</button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors duration-200">
+                            <td class="px-6 py-4 text-sm text-gray-500">10 Jan 2024</td>
+                            <td class="px-6 py-4">
+                                <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">Météo</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-900">Kindia Centre</td>
+                            <td class="px-6 py-4 text-sm text-gray-900">Alerte météo - Pluies attendues</td>
+                            <td class="px-6 py-4">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Envoyé</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <button onclick="viewMessage(3)" class="bg-blue-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-blue-700 transition-colors duration-200">Voir</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Weather Alerts -->
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <h2 class="text-xl font-bold mb-4 text-gray-800">Alertes Météo</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-4 bg-blue-50 border border-blue-200 rounded-xl">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">🌧️</span>
+                        <h3 class="font-semibold text-blue-800">Pluies Attendues</h3>
+                    </div>
+                    <p class="text-sm text-blue-600 mb-3">Pluies modérées attendues dans les 48h</p>
+                    <button onclick="sendWeatherAlert('rain')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors duration-300">
+                        Envoyer Alerte
+                    </button>
+                </div>
+                <div class="p-4 bg-yellow-50 border border-yellow-200 rounded-xl">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">☀️</span>
+                        <h3 class="font-semibold text-yellow-800">Sécheresse</h3>
+                    </div>
+                    <p class="text-sm text-yellow-600 mb-3">Période sèche prolongée prévue</p>
+                    <button onclick="sendWeatherAlert('drought')" class="bg-yellow-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-yellow-700 transition-colors duration-300">
+                        Envoyer Alerte
+                    </button>
+                </div>
+                <div class="p-4 bg-red-50 border border-red-200 rounded-xl">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">🌪️</span>
+                        <h3 class="font-semibold text-red-800">Tempête</h3>
+                    </div>
+                    <p class="text-sm text-red-600 mb-3">Vents forts et orages possibles</p>
+                    <button onclick="sendWeatherAlert('storm')" class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-700 transition-colors duration-300">
+                        Envoyer Alerte
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function sendMessage() {
+            alert('Envoi de message...');
+        }
+
+        function createAnnouncement() {
+            alert('Création d\'annonce...');
+        }
+
+        function sendSMS() {
+            alert('Envoi SMS en cours...');
+        }
+
+        function sendEmail() {
+            alert('Envoi email en cours...');
+        }
+
+        function viewMessage(id) {
+            alert(`Voir le message ${id}`);
+        }
+
+        function sendWeatherAlert(type) {
+            alert(`Envoi d'alerte météo: ${type}`);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compte-Rendu - Tableau de bord Institution</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="border-2 border-slate-700 rounded-3xl mx-auto p-5 bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white px-12 py-6 shadow-lg sticky top-0 z-50 flex justify-between items-center h-10">
+        <img src="../images/LOGO eAgro.png" alt="logo" class="w-20">
+        <div class="flex gap-4">
+            <a href="mesDonnees.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Mes Données</a>
+            <a href="rapportsRegion.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Rapports</a>
+            <a href="gestionProducteurs.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Producteurs</a>
+            <a href="analysesAgricoles.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Analyses</a>
+            <a href="communication.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Communication</a>
+            <a href="../src/connexion.html" class="bg-red-600 text-white px-6 py-3 rounded-xl text-base font-semibold hover:bg-red-700 transition-colors duration-300">Se déconnecter</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-8 py-12">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800">Tableau de Bord Institution</h1>
+            <p class="text-gray-600 mt-2">Ministère de l'Agriculture - Région de Kindia</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div class="bg-white rounded-2xl p-6 shadow-lg text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="text-4xl font-bold text-green-600 mb-2">156</div>
+                <div class="text-lg font-semibold text-gray-700 mb-1">Producteurs Actifs</div>
+                <div class="text-sm text-gray-500">+12% ce mois</div>
+                    </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="text-4xl font-bold text-blue-600 mb-2">2,847</div>
+                <div class="text-lg font-semibold text-gray-700 mb-1">Commandes Traitées</div>
+                <div class="text-sm text-gray-500">+8% ce mois</div>
+                </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="text-4xl font-bold text-orange-600 mb-2">89</div>
+                <div class="text-lg font-semibold text-gray-700 mb-1">Transporteurs</div>
+                <div class="text-sm text-gray-500">+5% ce mois</div>
+                    </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="text-4xl font-bold text-purple-600 mb-2">1,234</div>
+                <div class="text-lg font-semibold text-gray-700 mb-1">Acheteurs</div>
+                <div class="text-sm text-gray-500">+15% ce mois</div>
+            </div>
+            </div>
+
+        <!-- Tables Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Producteurs Table -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">Producteurs Récemment Inscrits</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse">
+                    <thead>
+                            <tr class="bg-gray-50">
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700 border-b border-gray-200">Nom</th>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700 border-b border-gray-200">Localisation</th>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700 border-b border-gray-200">Statut</th>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700 border-b border-gray-200">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                            <tr class="hover:bg-gray-50 transition-colors duration-200">
+                                <td class="px-4 py-3 border-b border-gray-100">Mariama Diallo</td>
+                                <td class="px-4 py-3 border-b border-gray-100">Kindia</td>
+                                <td class="px-4 py-3 border-b border-gray-100">
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Actif</span>
+                                </td>
+                                <td class="px-4 py-3 border-b border-gray-100">
+                                    <button class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-green-700 transition-colors duration-200">Voir</button>
+                                </td>
+                        </tr>
+                            <tr class="hover:bg-gray-50 transition-colors duration-200">
+                                <td class="px-4 py-3 border-b border-gray-100">Fatoumata Camara</td>
+                                <td class="px-4 py-3 border-b border-gray-100">Mamou</td>
+                                <td class="px-4 py-3 border-b border-gray-100">
+                                    <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">En attente</span>
+                                </td>
+                                <td class="px-4 py-3 border-b border-gray-100">
+                                    <button class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-green-700 transition-colors duration-200">Voir</button>
+                                </td>
+                        </tr>
+                            <tr class="hover:bg-gray-50 transition-colors duration-200">
+                                <td class="px-4 py-3 border-b border-gray-100">Ibrahima Bah</td>
+                                <td class="px-4 py-3 border-b border-gray-100">Kankan</td>
+                                <td class="px-4 py-3 border-b border-gray-100">
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Actif</span>
+                                </td>
+                                <td class="px-4 py-3 border-b border-gray-100">
+                                    <button class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-green-700 transition-colors duration-200">Voir</button>
+                                </td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+
+            <!-- Commandes Table -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">Commandes Récentes</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse">
+                    <thead>
+                            <tr class="bg-gray-50">
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700 border-b border-gray-200">ID</th>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700 border-b border-gray-200">Client</th>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700 border-b border-gray-200">Montant</th>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700 border-b border-gray-200">Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                            <tr class="hover:bg-gray-50 transition-colors duration-200">
+                                <td class="px-4 py-3 border-b border-gray-100">#CMD-001</td>
+                                <td class="px-4 py-3 border-b border-gray-100">Alpha Diallo</td>
+                                <td class="px-4 py-3 border-b border-gray-100">45,000 GNF</td>
+                                <td class="px-4 py-3 border-b border-gray-100">
+                                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">En cours</span>
+                                </td>
+                        </tr>
+                            <tr class="hover:bg-gray-50 transition-colors duration-200">
+                                <td class="px-4 py-3 border-b border-gray-100">#CMD-002</td>
+                                <td class="px-4 py-3 border-b border-gray-100">Mariama Traoré</td>
+                                <td class="px-4 py-3 border-b border-gray-100">32,500 GNF</td>
+                                <td class="px-4 py-3 border-b border-gray-100">
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Livré</span>
+                                </td>
+                        </tr>
+                            <tr class="hover:bg-gray-50 transition-colors duration-200">
+                                <td class="px-4 py-3 border-b border-gray-100">#CMD-003</td>
+                                <td class="px-4 py-3 border-b border-gray-100">Ousmane Camara</td>
+                                <td class="px-4 py-3 border-b border-gray-100">28,000 GNF</td>
+                                <td class="px-4 py-3 border-b border-gray-100">
+                                    <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">En attente</span>
+                                </td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+                </div>
+            </div>
+
+        <!-- Actions Section -->
+        <div class="mt-12 text-center">
+            <h2 class="text-2xl font-bold mb-8 text-gray-800">Actions Rapides</h2>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="mesDonnees.html" class="bg-green-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-green-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    📊 Mes Données
+                </a>
+                <a href="rapportsRegion.html" class="bg-blue-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-blue-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    📈 Rapports Région
+                </a>
+                <a href="gestionProducteurs.html" class="bg-purple-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-purple-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    👨‍🌾 Gérer Producteurs
+                </a>
+                <a href="communication.html" class="bg-orange-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-orange-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    📢 Communication
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white text-black text-center p-8 grid gap-1 items-center justify-center grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-12">
+    <div class="col">
+      <div class="logo">
+                <img src="../images/LOGO eAgro.png" alt="logo" class="w-20 mx-auto mb-4">
+      </div>
+      <p>Votre marketplace pour produits agricoles locaux.<br>
+      Qualité, fraîcheur et circuits courts.</p>
+    </div>
+
+    <div class="col">
+            <h3 class="text-lg font-bold mb-2">NOS CONTACTS</h3>
+      <p>6544332234<br>
+      E-mail : trass1234@gmail.com<br>
+      WhatsApp : 654321234</p>
+    </div>
+
+    <div class="col">
+            <h3 class="text-lg font-bold mb-2">NOS PARTENAIRES</h3>
+      <p>Ministère des agricultures<br>
+      Les Logistiques de transport<br>
+      Les ONG</p>
+    </div>
+
+    <div class="col">
+            <h3 class="text-lg font-bold mb-2">SITE WEB</h3>
+       <p>📱 LinkedIn<br>🐦 Twitter<br>📘 Facebook</p>
+    </div> 
+  </footer>   
+</body>
+</html>

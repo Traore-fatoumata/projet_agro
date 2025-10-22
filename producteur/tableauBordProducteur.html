@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord Producteur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-5">
+    <!-- Header -->
+    <header class="bg-white px-12 py-6 shadow-lg sticky top-0 z-50 flex justify-between items-center">
+        <img src="../images/LOGO eAgro.png" alt="logo" class="w-20">
+        <div class="flex gap-4">
+            <a href="mesProduit.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Mes Produits</a>
+            <a href="commandes.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Commandes</a>
+            <a href="statistiques.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Statistiques</a>
+            <a href="avisClient.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Avis</a>
+            <a href="../src/connexion.html" class="bg-red-600 text-white px-6 py-3 rounded-xl text-base font-semibold hover:bg-red-700 transition-colors duration-300">Se déconnecter</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-8 py-12">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800">Tableau de Bord Producteur</h1>
+            <p class="text-gray-600 mt-2">Bienvenue sur votre espace producteur</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div class="bg-white rounded-2xl p-6 shadow-lg text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="text-4xl font-bold text-green-600 mb-2">12</div>
+                <div class="text-lg font-semibold text-gray-700 mb-1">Produits Actifs</div>
+                <div class="text-sm text-gray-500">+2 ce mois</div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="text-4xl font-bold text-blue-600 mb-2">45</div>
+                <div class="text-lg font-semibold text-gray-700 mb-1">Commandes Total</div>
+                <div class="text-sm text-gray-500">+8 ce mois</div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="text-4xl font-bold text-orange-600 mb-2">2.3M</div>
+                <div class="text-lg font-semibold text-gray-700 mb-1">Revenus Total</div>
+                <div class="text-sm text-gray-500">+15% ce mois</div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-lg text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="text-4xl font-bold text-purple-600 mb-2">4.8</div>
+                <div class="text-lg font-semibold text-gray-700 mb-1">Note Moyenne</div>
+                <div class="text-sm text-gray-500">Basée sur 23 avis</div>
+            </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">Commandes Récentes</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                        <div>
+                            <p class="font-semibold text-gray-800">#CMD-001</p>
+                            <p class="text-sm text-gray-500">Alpha Diallo</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-green-600">45,000 GNF</p>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Livré</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                        <div>
+                            <p class="font-semibold text-gray-800">#CMD-002</p>
+                            <p class="text-sm text-gray-500">Mariama Traoré</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-blue-600">32,500 GNF</p>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">En cours</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                        <div>
+                            <p class="font-semibold text-gray-800">#CMD-003</p>
+                            <p class="text-sm text-gray-500">Ousmane Camara</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-yellow-600">28,000 GNF</p>
+                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">En attente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">Top Produits</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🍅</span>
+                            <div>
+                                <p class="font-semibold text-gray-800">Tomates</p>
+                                <p class="text-sm text-gray-500">15 commandes</p>
+                            </div>
+                        </div>
+                        <span class="text-green-600 font-bold">+25%</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🍍</span>
+                            <div>
+                                <p class="font-semibold text-gray-800">Ananas</p>
+                                <p class="text-sm text-gray-500">12 commandes</p>
+                            </div>
+                        </div>
+                        <span class="text-green-600 font-bold">+18%</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🍌</span>
+                            <div>
+                                <p class="font-semibold text-gray-800">Bananes</p>
+                                <p class="text-sm text-gray-500">8 commandes</p>
+                            </div>
+                        </div>
+                        <span class="text-green-600 font-bold">+12%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="mt-12 text-center">
+            <h2 class="text-2xl font-bold mb-8 text-gray-800">Actions Rapides</h2>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="ajoutProduit.html" class="bg-green-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-green-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    + Ajouter Produit
+                </a>
+                <a href="mesProduit.html" class="bg-blue-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-blue-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    📦 Mes Produits
+                </a>
+                <a href="commandes.html" class="bg-purple-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-purple-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    📋 Commandes
+                </a>
+                <a href="statistiques.html" class="bg-orange-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-orange-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    📊 Statistiques
+                </a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

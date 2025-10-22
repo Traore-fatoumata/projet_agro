@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commandes - Producteur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-5">
+    <!-- Header -->
+    <header class="bg-white px-12 py-6 shadow-lg sticky top-0 z-50 flex justify-between items-center">
+        <img src="../images/LOGO eAgro.png" alt="logo" class="w-20">
+        <div class="flex gap-4">
+            <a href="tableauBordProducteur.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Tableau de Bord</a>
+            <a href="mesProduit.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Mes Produits</a>
+            <a href="statistiques.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Statistiques</a>
+            <a href="../src/connexion.html" class="bg-red-600 text-white px-6 py-3 rounded-xl text-base font-semibold hover:bg-red-700 transition-colors duration-300">Se déconnecter</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-8 py-12">
+        <h1 class="text-4xl font-bold text-center mb-8 text-gray-800">Mes Commandes</h1>
+        
+        <!-- Orders Table -->
+        <div class="bg-white rounded-2xl p-6 shadow-lg overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Commande</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Client</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Produit</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Quantité</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Prix</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Statut</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    <tr class="hover:bg-gray-50 transition-colors duration-200">
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">#CMD-001</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">Alpha Diallo</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">Tomates</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">5 kg</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">7,500 GNF</td>
+                        <td class="px-6 py-4">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Livré</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <button class="bg-blue-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-blue-700 transition-colors duration-200">Voir</button>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 transition-colors duration-200">
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">#CMD-002</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">Mariama Traoré</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">Ananas</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">3 kg</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">6,000 GNF</td>
+                        <td class="px-6 py-4">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">En cours</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <button class="bg-green-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-green-700 transition-colors duration-200">Confirmer</button>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 transition-colors duration-200">
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">#CMD-003</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">Ousmane Camara</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">Bananes</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">8 kg</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">9,600 GNF</td>
+                        <td class="px-6 py-4">
+                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">En attente</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <button class="bg-green-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-green-700 transition-colors duration-200">Accepter</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

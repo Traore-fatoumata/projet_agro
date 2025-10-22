@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historique - Transporteur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-5">
+    <!-- Header -->
+    <header class="bg-white px-12 py-6 shadow-lg sticky top-0 z-50 flex justify-between items-center">
+        <img src="../images/LOGO eAgro.png" alt="logo" class="w-20">
+        <div class="flex gap-4">
+            <a href="tableauBordTransporteur.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Tableau de Bord</a>
+            <a href="meslivraisons.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Mes Livraisons</a>
+            <a href="statistiques.html" class="bg-gray-100 text-gray-800 px-6 py-3 rounded-xl text-base font-semibold hover:bg-gray-200 transition-colors duration-300">Statistiques</a>
+            <a href="../src/connexion.html" class="bg-red-600 text-white px-6 py-3 rounded-xl text-base font-semibold hover:bg-red-700 transition-colors duration-300">Se déconnecter</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-8 py-12">
+        <h1 class="text-4xl font-bold text-center mb-8 text-gray-800">Historique des Livraisons</h1>
+        
+        <!-- History Table -->
+        <div class="bg-white rounded-2xl p-6 shadow-lg overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Date</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Livraison</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Client</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Trajet</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Statut</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Note</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    <tr class="hover:bg-gray-50 transition-colors duration-200">
+                        <td class="px-6 py-4 text-sm text-gray-500">15 Jan 2024</td>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">#LIV-001</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">Alpha Diallo</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">Kindia → Conakry</td>
+                        <td class="px-6 py-4">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Livré</span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">⭐⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 transition-colors duration-200">
+                        <td class="px-6 py-4 text-sm text-gray-500">14 Jan 2024</td>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">#LIV-002</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">Mariama Traoré</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">Coyah → Kindia</td>
+                        <td class="px-6 py-4">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Livré</span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">⭐⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 transition-colors duration-200">
+                        <td class="px-6 py-4 text-sm text-gray-500">13 Jan 2024</td>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">#LIV-003</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">Ousmane Camara</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">Forecariah → Kindia</td>
+                        <td class="px-6 py-4">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Livré</span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">⭐⭐⭐⭐</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>
